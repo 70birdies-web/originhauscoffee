@@ -2019,13 +2019,18 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
     var err = document.getElementById(opt.err);
     var copyBtn = document.getElementById(opt.copyBtn);
     var copyState = document.getElementById(opt.copyState);
-    var sendBtns = (opt.sendBtns || []).map(function(id){ return document.getElementById(id); }).filter(Boolean);
+    var sendBtns = (opt.sendWays || []).map(function(w){
+      return { el: document.getElementById(w.id), kind: w.kind };
+    }).filter(function(w){ return !!w.el; });
     var mailLink = document.getElementById(opt.mailLink);
     var smsLink = document.getElementById(opt.smsLink);
 
     function pointLinks(text){
-      if (mailLink) mailLink.href = mailtoUrl(opt.subject(), text);
-      if (smsLink) smsLink.href = smsUrl(text);
+      var mail = mailtoUrl(opt.subject(), text);
+      var sms = smsUrl(text);
+      if (mailLink) mailLink.href = mail;
+      if (smsLink) smsLink.href = sms;
+      sendBtns.forEach(function(w){ w.el.href = w.kind === 'sms' ? sms : mail; });
     }
 
     function save(text){
@@ -2083,15 +2088,15 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
 
     if (sendBtns.length){
       /* a real link tap is what the phone hands to the mail or message app; the box below stays as the fallback */
-      sendBtns.forEach(function(btn){
-        btn.addEventListener('click', function(ev){
+      sendBtns.forEach(function(w){
+        w.el.addEventListener('click', function(ev){
           if (!buildAndShow()) ev.preventDefault();
         });
       });
       form.addEventListener('keydown', function(ev){
         if (ev.key === 'Enter' && ev.target && ev.target.tagName !== 'TEXTAREA'){
           ev.preventDefault();
-          sendBtns[0].click();
+          sendBtns[0].el.click();
         }
       });
     }
@@ -2124,7 +2129,7 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
   draftSetup({
     form: 'b2bForm', box: 'draftBox', out: 'draftText', err: 'formError',
     copyBtn: 'copyBtn', copyState: 'copyState', key: 'originHaus.b2bDraft',
-    sendBtns: ['b2bSendMail', 'b2bSendSms'], mailLink: 'b2bMailLink', smsLink: 'b2bSmsLink',
+    sendWays: [{ id: 'b2bSendMail', kind: 'mail' }, { id: 'b2bSendSms', kind: 'sms' }], mailLink: 'b2bMailLink', smsLink: 'b2bSmsLink',
     fields: ['coName', 'coPerson', 'coPhone', 'coBean', 'coVolume'],
     required: ['coName', 'coPhone'],
     subject: function(){
@@ -2147,7 +2152,7 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
   draftSetup({
     form: 'classForm', box: 'classDraftBox', out: 'classDraftText', err: 'classError',
     copyBtn: 'classCopyBtn', copyState: 'classCopyState', key: 'originHaus.classDraft',
-    sendBtns: ['classSendMail', 'classSendSms'], mailLink: 'classMailLink', smsLink: 'classSmsLink',
+    sendWays: [{ id: 'classSendMail', kind: 'mail' }, { id: 'classSendSms', kind: 'sms' }], mailLink: 'classMailLink', smsLink: 'classSmsLink',
     fields: ['clsPick', 'clsDate', 'clsTime', 'clsName', 'clsPeople', 'clsPhone'],
     required: ['clsName', 'clsPhone', 'clsDate'],
     extraCheck: function(){
