@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF6EE">
+<title>원두 상세 | 오리진하우스 ORIGIN HAUS</title>
+<meta name="description" content="오리진하우스 원두의 컵노트·원두 설명·노팝 로스팅 정보·산지 정보를 원두마다 같은 형식으로 안내합니다. 싱글 오리진·위클리 필터·디카페인.">
+<meta property="og:title" content="원두 상세 | 오리진하우스">
+<meta property="og:description" content="컵노트·원두 설명·로스팅 정보·산지 정보를 원두마다 같은 형식으로.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --paper:#FAF6EE; --paper-2:#F4EDE0; --card:#FFFCF6;
+  --ink:#231B18; --ink-2:#4A3C35; --muted:#6B5E58;
+  --brick:#9E2F23; --brick-deep:#8A281D; --brick-tint:#F1E1DA;
+  --line:rgba(35,27,24,.14); --line-2:rgba(35,27,24,.08); --line-strong:rgba(35,27,24,.28);
+  --nav-bg:rgba(250,246,238,.92);
+  --font-display:Hahmlet,"Nanum Myeongjo","Apple SD Gothic Neo",serif;
+  --font-body:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --font-latin:"Bodoni Moda",Didot,"Times New Roman",serif;
+  --font-label:"Barlow Condensed","Helvetica Neue",Arial,sans-serif;
+  --gut:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14100D; --paper-2:#1B1512; --card:#1E1815;
+    --ink:#F4EBE1; --ink-2:#D9CABC; --muted:#A8968A;
+    --brick:#C4684F; --brick-deep:#73211A; --brick-tint:#33201B;
+    --line:rgba(244,235,225,.15); --line-2:rgba(244,235,225,.08); --line-strong:rgba(244,235,225,.32);
+    --nav-bg:rgba(20,16,13,.92);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--font-body);font-size:15.5px;line-height:1.72;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
+::selection{background:var(--brick);color:#FCF6EC}
+/* ── bean detail (오리진하우스 원두 상세 · 화보형) ── */
+.bean[data-bean]{cursor:pointer}
+.wk[data-bean]{cursor:pointer}
+.wk[data-bean]:hover .wk-theme{color:var(--brick)}
+.bean-more{
+  appearance:none;background:none;border:0;padding:0;margin-top:10px;align-self:flex-start;
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.79rem;font-weight:600;color:var(--brick);letter-spacing:-.01em;cursor:pointer;
+  border-bottom:1px solid rgba(158,47,35,.34);padding-bottom:2px;
+}
+.bean-more span{font-family:var(--font-label);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.bean-more:hover{border-bottom-color:var(--brick)}
+
+.bv{
+  position:fixed;inset:0;z-index:90;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;display:none;
+}
+.bv.is-open{display:block}
+.bv:focus{outline:none}
+.bv-bar{
+  position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  height:52px;padding:0 var(--gut);background:var(--paper);border-bottom:1px solid var(--line-2);
+}
+.bv-back{
+  appearance:none;background:none;border:0;margin:0;padding:8px 2px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;font-size:.86rem;font-weight:600;color:var(--ink);
+  text-decoration:none;
+}
+.bv-back svg{flex:none}
+.bv-back:hover{color:var(--brick)}
+.bv-brand{
+  font-family:var(--font-label);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;
+}
+
+/* ── 히어로 ── */
+.bvh{
+  position:relative;isolation:isolate;overflow:hidden;color:#F7EFE3;
+  background:radial-gradient(120% 90% at 78% 6%,#7C2A1C 0%,#43150F 44%,#1B0A08 100%);
+  min-height:min(88vh,640px);display:flex;flex-direction:column;justify-content:flex-end;
+}
+.bvh.is-plain{min-height:min(56vh,440px)}
+.bvh-media{position:absolute;inset:0;z-index:-2;background:#1B0A08}
+.bvh-media img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+  display:block;transform:scale(1.01);
+}
+.bvh-veil{
+  position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(180deg,rgba(16,6,5,.62) 0%,rgba(16,6,5,.10) 24%,rgba(20,7,6,.12) 46%,rgba(24,8,6,.80) 80%,rgba(18,5,4,.97) 100%),
+    linear-gradient(205deg,rgba(158,47,35,.34) 0%,rgba(120,32,24,.12) 42%,rgba(16,6,5,0) 70%);
+}
+.bvh.is-plain .bvh-veil{background:none}
+.bvh-top{
+  position:absolute;top:0;left:0;right:0;z-index:2;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  padding:16px var(--gut) 0;
+}
+.bvh-badges{display:flex;flex-wrap:wrap;gap:5px;margin:0;max-width:76%}
+.bd{
+  font-family:var(--font-label);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+  padding:4px 8px 3px;line-height:1.5;white-space:nowrap;
+  border:1px solid rgba(247,239,227,.4);color:#F7EFE3;background:rgba(20,8,6,.3);
+}
+.bd-solid{background:#F7EFE3;border-color:#F7EFE3;color:#2A0F0A;font-weight:600}
+.bvh-no{
+  font-family:var(--font-latin);font-size:clamp(2.2rem,10vw,3.6rem);line-height:.82;
+  letter-spacing:-.02em;color:rgba(247,239,227,.46);font-weight:500;flex:none;
+}
+.bvh-body{
+  position:relative;z-index:2;width:100%;max-width:780px;margin:0 auto;
+  padding:96px var(--gut) 22px;
+}
+.bvh-day{
+  font-family:var(--font-label);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;
+  color:#EFC9A6;margin:0 0 10px;
+}
+.bvh-title{
+  font-family:var(--font-display);font-weight:600;color:#FBF4E7;
+  font-size:clamp(1.72rem,7vw,2.75rem);line-height:1.3;letter-spacing:-.045em;
+  margin:0;text-wrap:balance;text-shadow:0 1px 24px rgba(12,4,3,.42);
+}
+.bvh-en{
+  font-family:var(--font-label);font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;
+  color:rgba(247,239,227,.68);margin:11px 0 0;line-height:1.7;
+}
+.bvh-status{
+  display:inline-flex;align-items:center;gap:7px;margin:13px 0 0;padding:5px 11px;
+  border:1px solid rgba(247,239,227,.36);background:rgba(247,239,227,.1);
+  font-size:.78rem;font-weight:600;line-height:1.6;color:#F7EFE3;
+}
+.bvh-status .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.bvh-price{
+  display:grid;gap:5px;margin-top:18px;padding-top:13px;
+  border-top:1px solid rgba(247,239,227,.26);
+}
+.pg{display:flex;align-items:baseline;justify-content:space-between;gap:12px;white-space:nowrap}
+.pg em{
+  font-style:normal;font-family:var(--font-label);font-size:.7rem;letter-spacing:.12em;
+  color:rgba(247,239,227,.74);
+}
+.pg b{
+  font-family:var(--font-latin);font-size:1.3rem;font-weight:600;letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;line-height:1.15;
+}
+.pg b i{font-family:var(--font-body);font-size:.74rem;font-style:normal;font-weight:500;color:rgba(247,239,227,.8);margin-left:1px}
+.pg.pg-sub em{color:rgba(247,239,227,.5);font-size:.64rem}
+.pg.pg-sub b{display:none}
+.bvh-credit{
+  margin:13px 0 0;font-family:var(--font-label);font-size:.58rem;letter-spacing:.11em;
+  text-transform:uppercase;color:rgba(247,239,227,.54);line-height:1.7;
+}
+
+/* ── 본문 ── */
+.bv-wrap{max-width:760px;margin:0 auto;padding:0 var(--gut) calc(58px + env(safe-area-inset-bottom))}
+.bv-sec{padding:30px 0;border-bottom:1px solid var(--line-2)}
+.bv-sec:last-of-type{border-bottom:0}
+.bv-cap{
+  display:flex;align-items:center;gap:10px;margin:0;
+  font-family:var(--font-label);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);font-weight:500;
+}
+.bv-cap b{font-family:var(--font-latin);font-size:.8rem;letter-spacing:.06em;color:var(--brick);font-weight:600}
+.bv-cap::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.bv-h2{
+  font-family:var(--font-display);font-size:clamp(1.16rem,3.6vw,1.4rem);font-weight:600;
+  letter-spacing:-.03em;line-height:1.5;margin:16px 0 0;color:var(--ink);
+}
+.bv-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.bv-tag{
+  font-family:var(--font-display);font-size:.86rem;font-weight:600;letter-spacing:-.02em;
+  padding:6px 12px;border-radius:1px;
+  border:1px solid rgba(158,47,35,.3);background:var(--brick-tint);color:var(--brick);
+}
+.bv-p{font-size:.94rem;line-height:1.9;color:var(--ink-2);margin:13px 0 0;letter-spacing:-.01em}
+.bv-p.bv-lead{
+  font-family:var(--font-display);font-size:1.02rem;line-height:1.85;color:var(--ink);
+  letter-spacing:-.025em;margin-top:16px;
+}
+.bv-place{
+  margin:14px 0 0;font-family:var(--font-label);font-size:.66rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--brick);
+}
+.bv-fine{margin:14px 0 0;font-size:.76rem;color:var(--muted);line-height:1.8;letter-spacing:-.01em}
+
+/* 향미 밸런스 */
+.bvm{margin-top:20px;display:grid;gap:11px;padding-top:2px}
+.bvm-row{display:grid;grid-template-columns:66px 1fr 32px;align-items:center;gap:11px}
+.bvm-row .k{font-size:.8rem;font-weight:600;color:var(--ink-2);letter-spacing:-.01em}
+.bvm-row .t{
+  position:relative;height:7px;background:var(--line-2);
+  background-image:repeating-linear-gradient(90deg,transparent 0,transparent 19.6%,var(--line) 19.6%,var(--line) 20%);
+}
+.bvm-row .f{
+  position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);
+  background:linear-gradient(90deg,var(--brick-deep),var(--brick));
+  animation:bvmGrow .7s cubic-bezier(.2,.7,.2,1) both;
+}
+.bvm-row .v{
+  font-family:var(--font-latin);font-size:.86rem;color:var(--muted);
+  text-align:right;font-variant-numeric:tabular-nums;
+}
+@keyframes bvmGrow{from{width:0}to{width:var(--w,0%)}}
+
+/* 인용 */
+.bv-quote{
+  margin:20px 0 0;padding:16px 0 16px 18px;border-left:2px solid var(--brick);
+  font-family:var(--font-display);font-size:.98rem;line-height:1.85;letter-spacing:-.025em;
+  color:var(--ink);background:linear-gradient(90deg,var(--brick-tint),transparent 92%);
+  padding-right:14px;
+}
+
+/* 스토리 수치 */
+.bvst{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:20px 0 0}
+.bvst>div{background:var(--card);padding:12px 11px}
+.bvst dt{
+  margin:0;font-family:var(--font-label);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);
+}
+.bvst dd{
+  margin:4px 0 0;font-family:var(--font-display);font-size:.88rem;font-weight:600;
+  letter-spacing:-.02em;line-height:1.4;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;
+}
+
+/* 사진 갤러리 */
+.bvg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:20px}
+.bvg figure{margin:0;position:relative;overflow:hidden;background:var(--paper-2);min-width:0}
+.bvg figure.wide{grid-column:1 / -1}
+.bvg img{
+  width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:1/1;
+  transition:transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.bvg figure.wide img{aspect-ratio:4/3}
+.bvg figure:hover img{transform:scale(1.03)}
+.bvg figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:26px 10px 9px;
+  background:linear-gradient(180deg,rgba(14,5,4,0),rgba(14,5,4,.86));
+  color:#F7EFE3;font-size:.7rem;line-height:1.5;letter-spacing:-.01em;
+}
+.bvg figcaption .cr{
+  display:block;margin-top:3px;font-family:var(--font-label);font-size:.55rem;
+  letter-spacing:.11em;text-transform:uppercase;color:rgba(247,239,227,.6);
+}
+
+/* 배전도 */
+.bva{margin-top:20px}
+.bva-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  font-family:var(--font-label);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);
+}
+.bva-head .lv{color:var(--brick);font-weight:600}
+.bva-track{
+  position:relative;height:13px;margin-top:9px;border:1px solid var(--line);
+  background:linear-gradient(90deg,#EFE0C6 0%,#E3C49B 22%,#C89A64 48%,#8C5833 72%,#46260F 100%);
+  overflow:hidden;
+}
+.bva-svg{display:block;width:100%;height:15px;margin-top:9px;border:1px solid var(--line);background:#E3C49B}
+.bva-band{
+  position:absolute;top:0;bottom:0;background:rgba(255,255,255,.34);
+  border-left:2px solid #25100A;border-right:2px solid #25100A;
+  box-shadow:0 0 0 1px rgba(255,255,255,.16) inset;
+}
+.bva-tick{position:absolute;top:0;bottom:0;width:1px;background:rgba(20,10,8,.34)}
+.bva-scale{
+  display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:6px;
+  font-family:var(--font-label);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);
+}
+.bva-scale span:nth-child(2){text-align:center}
+.bva-scale span:nth-child(3){text-align:right}
+.bva-num{
+  margin:9px 0 0;font-family:var(--font-latin);font-size:.8rem;letter-spacing:.1em;
+  color:var(--ink-2);font-variant-numeric:tabular-nums;
+}
+
+/* 로스팅 스펙 */
+.bv-roast{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 0}
+.bv-roast>div{background:var(--card);padding:11px 13px}
+.bv-roast dt{font-family:var(--font-label);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.bv-roast dd{margin:3px 0 0;font-size:.86rem;color:var(--ink);font-weight:500;line-height:1.6;font-variant-numeric:tabular-nums}
+
+/* 추출 카드 */
+.bvr{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.bvr-c{
+  display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;
+  border:1px solid var(--line);background:var(--card);padding:14px 14px 0;
+}
+.bvr-ic{width:34px;height:34px;color:var(--brick);display:block}
+.bvr-k{margin:0;font-family:var(--font-label);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.bvr-n{margin:2px 0 0;font-family:var(--font-display);font-size:.96rem;font-weight:600;letter-spacing:-.02em}
+.bvr-stats{
+  grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--line-2);margin:13px -14px 0;
+}
+.bvr-stats span{background:var(--card);padding:9px 4px 10px;text-align:center;min-width:0}
+.bvr-stats i{
+  display:block;font-family:var(--font-label);font-size:.56rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);font-style:normal;
+}
+.bvr-stats b{
+  display:block;margin-top:2px;font-family:var(--font-latin);font-size:.92rem;font-weight:600;
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;line-height:1.3;
+  overflow-wrap:anywhere;
+}
+
+/* 산지 표 */
+.bv-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.88rem;table-layout:fixed}
+.bv-table th{
+  width:104px;text-align:left;vertical-align:top;padding:11px 10px 11px 0;border-bottom:1px solid var(--line-2);
+  font-family:var(--font-label);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:500;
+}
+.bv-table td{padding:11px 0;border-bottom:1px solid var(--line-2);color:var(--ink-2);line-height:1.6;overflow-wrap:break-word}
+.bv-table tr:last-child th,.bv-table tr:last-child td{border-bottom:0}
+
+/* 구매 */
+.bv-buy-block{padding:28px 0 6px}
+.bv-buy{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+  padding:15px 17px;text-decoration:none;border-radius:1px;line-height:1.4;
+}
+.bv-buy b{font-size:.94rem;font-weight:600;letter-spacing:-.01em}
+.bv-buy span{font-family:var(--font-label);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.bv-buy.is-soon{border:1px dashed var(--line-strong);color:var(--ink-2);background:var(--card)}
+.bv-buy.is-soon b{color:var(--ink)}
+.bv-buy.is-soon span{color:var(--brick)}
+.bv-buy.is-link{background:var(--brick);border:1px solid var(--brick);color:#FBF2E4}
+.bv-buy.is-link span{color:rgba(251,242,228,.82)}
+.bv-buy.is-link:hover{background:var(--brick-deep);border-color:var(--brick-deep)}
+.bv-buy.is-soldout{
+  justify-content:center;border:1px solid rgba(158,47,35,.3);background:var(--brick-tint);color:var(--brick);
+}
+.bv-buy.is-soldout span{
+  font-family:var(--font-body);font-size:.82rem;text-transform:none;letter-spacing:-.01em;
+}
+.bv-store-note{margin-top:12px;font-size:.78rem;color:var(--muted);line-height:1.8}
+
+/* 이전·다음 */
+.bv-nav{display:flex;align-items:stretch;justify-content:space-between;gap:10px;padding-top:24px}
+.bv-nav a,.bv-nav button{
+  appearance:none;background:none;border:1px solid var(--line);border-radius:1px;padding:10px 13px;
+  min-width:0;text-align:left;cursor:pointer;color:var(--ink-2);font-size:.76rem;line-height:1.5;
+  text-decoration:none;
+}
+.bv-nav a:hover,.bv-nav button:hover{border-color:var(--brick);color:var(--brick)}
+.bv-nav .dir{display:block;font-family:var(--font-label);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.bv-nav .nm{
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-weight:600;max-width:42vw;line-height:1.45;
+}
+.bv-nav .next{text-align:right;margin-left:auto}
+.bv-nav .next .nm{margin-left:auto}
+html.bv-lock,html.bv-lock body{overflow:hidden}
+
+@media (min-width:520px){
+  .bvm-row{grid-template-columns:84px 1fr 34px}
+  .bv-table th{width:118px}
+  .bvr{grid-template-columns:1fr 1fr}
+}
+@media (min-width:760px){
+  .bvh{min-height:min(78vh,600px)}
+  .bv-wrap{max-width:800px}
+  .bvh-body{max-width:800px}
+  .bvg{gap:9px}
+  .bvg img{aspect-ratio:4/3}
+  .bvg figure.wide img{aspect-ratio:16/9}
+}
+@media (prefers-reduced-motion: reduce){
+  .bvm-row .f{animation:none}
+  .bvg img{transition:none}
+  .bv-back,.bv-nav a,.bv-nav button{transition:none}
+}
+
+/* ── bean.html (독립 페이지) ── */
+.bv-page{background:var(--paper);color:var(--ink)}
+.bv-page .bv-bar a{color:var(--ink);text-decoration:none}
+.bv-index{padding:30px 0 60px}
+.bv-index h1{font-family:var(--font-display);font-size:clamp(1.35rem,4.4vw,1.9rem);font-weight:600;letter-spacing:-.035em;line-height:1.4;margin-top:10px}
+.bv-index .lede{margin-top:10px;font-size:.9rem;color:var(--ink-2);line-height:1.8;max-width:34em}
+.bv-group{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.bv-group>p{font-family:var(--font-label);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.bv-list{list-style:none;margin:10px 0 0;padding:0}
+.bv-list li+li{border-top:1px solid var(--line-2)}
+.bv-list a{display:flex;align-items:baseline;gap:10px;padding:12px 0;text-decoration:none;color:inherit}
+.bv-list a:hover .nm{color:var(--brick)}
+.bv-list .no{font-family:var(--font-latin);font-size:.78rem;color:var(--brick);font-weight:600;flex:none}
+.bv-list .nm{font-family:var(--font-display);font-size:.98rem;font-weight:600;letter-spacing:-.03em;line-height:1.5;min-width:0}
+.bv-list .pr{margin-left:auto;font-family:var(--font-latin);font-size:.82rem;color:var(--muted);white-space:nowrap;flex:none}
+.bv-foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body class="bv-page">
+<div class="bv" id="bean-view" role="main" tabindex="-1">
+  <div class="bv-bar">
+    <a class="bv-back" href="index.html"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>오리진하우스</a>
+    <span class="bv-brand">Origin Haus · Bean</span>
+  </div>
+  <div id="bv-frame"></div>
+</div>
+<div id="bv-index"></div>
+<script>window.ORIGIN_HAUS_BEANS={"order": ["eth-sidama-gonjobe", "eth-gedeb-danche-white-honey", "eth-gedeb-danche-anaerobic", "ken-kirinyaga-kamwangi-aa", "peru-santa-teresa-geisha", "cr-donmayo-la-loma-geisha", "cr-donmayo-el-milagro-cinnamon", "co-los-patios-peach", "co-los-patios-berry", "co-los-patios-cherry", "co-capilla-rosario-coconut", "co-capilla-rosario-lychee", "co-guacobia-strawberry", "co-capilla-rosario-watermelon", "eth-bensa-keramo-decaf", "co-huila-ea-decaf"], "beans": {"eth-sidama-gonjobe": {"id": "eth-sidama-gonjobe", "no": "01", "cat": "single", "catName": "싱글 오리진", "name": "에티오피아 시다마 벤사 바샤 베켈레 곤조베 워시드", "en": "Ethiopia Sidama Bensa Basha Bekele Gonjobe Washed", "originLine": "Ethiopia · Washed", "notes": ["자몽", "복숭아", "열대과일", "벌꿀", "꽃향"], "cup": "달콤한 자몽과 복숭아, 열대과일 같은 화사한 향. 벌꿀 단맛과 꽃향기가 어우러집니다.", "desc": ["시다마 벤사 곤조베 마을, 해발 2,300m를 넘는 보데 언덕의 경사지에서 자란 커피입니다. 바샤 베켈레는 이 지역에서 손꼽히는 생산자로, 2021년 곤조베 농장을 사들여 2024년 에티오피아 컵 오브 엑설런스에서 우승했습니다. 자기 이름의 수출 라이선스로 체리를 직접 모으고 선별합니다.", "워시드로 깨끗하게 정리한 산미가 중심입니다. 자몽의 쌉싸름한 시트러스와 잘 익은 복숭아, 열대과일의 향이 겹겹이 이어지고 벌꿀 같은 단맛이 가운데를 잡습니다. 잔이 식은 뒤에도 꽃향이 오래 남습니다."], "roast": {"profile": "노팝 · 1차 크랙 전 배출", "level": "라이트 · Agtron 86~90", "rest": "로스팅 후 4~7일 · 4주 이내", "drip": "1:16 · 92℃ · 2분 30초", "espresso": "1:2.5 · 93℃ · 28초", "note": "산미와 꽃향을 살리는 배전입니다. 물 온도를 1~2℃ 낮추면 단맛이 더 또렷해지고, 4주가 지나면 향이 부드러워집니다."}, "origin": [["국가", "에티오피아 Ethiopia"], ["지역", "시다마 존 벤사 워레다 · 곤조베 (보데 언덕)"], ["생산자·가공장", "바샤 베켈레 Basha Bekele · 곤조베 농장"], ["품종", "74158(현지명 Walega) 중심, 74112 일부"], ["가공방식", "워시드 (완전 수세 · 아프리칸 베드 건조)"], ["고도", "2,300~2,580m"], ["등급", "G1"]], "price": {"online": "35,000", "onlineLabel": "200 g", "store": "8,500", "storeLabel": "필터 한 잔"}, "buy": {"state": "soon", "label": "스마트스토어 구매하기", "sub": "오픈 준비 중"}, "status": "sale", "statusText": "", "day": "", "photos": {"hero": {"src": "gonjobe-hero.jpg", "alt": "곤조베 건조장의 아프리칸 베드와 시다마 벤사 보데 언덕", "credit": "Basha Bekele · Gonjobe / Idle Hands Roasting"}, "gallery": [{"src": "gonjobe-cherries.jpg", "wide": true, "cap": "건조대에 펼쳐 말리는 체리 — 곤조베 건조장", "credit": "Idle Hands Roasting"}, {"src": "gonjobe-producer.jpg", "cap": "곤조베 인근 커피밭에서 체리를 수확한 농장 사람들", "credit": "Crop to Cup"}, {"src": "gonjobe-drying.jpg", "cap": "건조대의 체리를 하루에도 몇 번씩 뒤집어 고르게 말립니다", "credit": "Idle Hands Roasting"}, {"src": "gonjobe-beds.jpg", "cap": "건조대 위 체리를 한 움큼 들어 보이는 모습", "credit": "Driftaway Coffee"}, {"src": "gonjobe-altitude.jpg", "cap": "곤조베 농장에서 해발 2,574 m를 확인한 순간", "credit": "Idle Hands Roasting"}], "note": "사진은 바샤 베켈레의 곤조베 농장과 건조장을 취재한 수입사·로스터리 자료를 출처와 함께 실었습니다. 사진의 로트와 이 원두 로트는 다를 수 있습니다."}, "profile": [["산미", 4.2], ["단맛", 4.3], ["플로럴", 4.6], ["바디", 2.8], ["클린컵", 4.7]], "story": {"place": "시다마 벤사 · 곤조베, 보데 언덕", "stats": [["해발", "2,300–2,580 m"], ["생산자", "바샤 베켈레"], ["2024 CoE", "에티오피아 1위"]], "quote": "같은 농장의 내추럴 로트가 2024년 에티오피아 컵 오브 엑설런스에서 1위를 차지했습니다. 이 원두는 그 농장에서 나온 워시드 로트입니다."}}, "eth-gedeb-danche-white-honey": {"id": "eth-gedeb-danche-white-honey", "no": "02", "cat": "single", "catName": "싱글 오리진", "name": "에티오피아 게뎁 단체 화이트 허니", "en": "Ethiopia Gedeb Danche White Honey", "originLine": "Ethiopia · White Honey", "notes": ["아카시아", "하얀 꽃", "자스민", "꿀"], "cup": "진한 아카시아와 하얀 꽃향기. 마시고 난 뒤 입안에 자스민을 닮은 은은하고 화사한 꽃향이 남습니다.", "desc": ["게데오 게뎁의 단체(Danche) 워싱 스테이션은 네구세 데벨라가 2019년에 인수해 운영합니다. 주변 700여 농가의 체리를 모으면서 등급 1 로트만 따로 분리하는 품질 관리를 도입한 곳이고, 게뎁은 에티오피아 안에서도 향이 맑기로 이름난 지역입니다.", "화이트 허니는 펄핑 직후 점액질을 최소한만 남긴 채 그늘진 베드에서 사흘 안팎 건조합니다. 그 덕에 워시드의 투명함과 허니의 부드러운 단맛이 함께 옵니다. 뜨거울 때는 아카시아 쪽이, 잔이 식으면 자스민과 꿀의 결이 번갈아 올라옵니다."], "roast": {"profile": "노팝 · 1차 크랙 전 배출", "level": "라이트 · Agtron 86~90", "rest": "로스팅 후 4~6일 · 4주 이내", "drip": "1:16 · 92℃ · 2분 20초", "espresso": "1:2.5 · 93℃ · 27초", "note": "꽃향이 날아가지 않도록 배전을 짧게 가져갑니다. 뜨거운 물보다 92℃ 안팎이 향을 부드럽게 편다."}, "origin": [["국가", "에티오피아 Ethiopia"], ["지역", "게데오 존 게뎁 · 단체 Danche 워싱 스테이션"], ["생산자·가공장", "네구세 데벨라 Neguesse Debela"], ["품종", "월리쇼 Wolisho · 데가 Dega 등 재래종"], ["가공방식", "화이트 허니 (점액질 최소 잔류 · 그늘 베드 건조)"], ["고도", "1,950~2,200m"], ["등급", "G1"]], "price": {"online": "25,000", "onlineLabel": "200 g", "store": "7,000", "storeLabel": "필터 한 잔"}, "buy": {"state": "soon", "label": "스마트스토어 구매하기", "sub": "오픈 준비 중"}, "status": "sale", "statusText": "", "day": "", "photos": {"hero": {"src": "danche-washed-hero.jpg", "alt": "단테 워싱스테이션 마당의 큰 나무와 차량", "credit": "코빈즈커피 · 게뎁 단테"}, "gallery": [{"src": "danche-washed-tanks.jpg", "cap": "단테 워싱스테이션 타일 발효조 전경 · 코빈즈 팀 현장 검수"}, {"src": "danche-washed-tank-sun.jpg", "cap": "타일 발효조에 담긴 단테 파치먼트"}, {"src": "danche-washed-bagging.jpg", "cap": "수세 및 발효를 마친 파치먼트 수거 작업"}, {"src": "danche-washed-parchment.jpg", "cap": "건조 중인 깨끗한 파치먼트"}], "note": "사진은 코빈즈커피 팀이 에티오피아 게뎁 단테 워싱스테이션을 방문했을 때 촬영한 현장 사진입니다."}, "profile": [["산미", 3.9], ["단맛", 4.5], ["플로럴", 4.8], ["바디", 3.0], ["클린컵", 4.6]], "story": {"place": "게데오 존 게뎁 · 단체(Danche) 워싱 스테이션", "stats": [["해발", "1,950–2,200 m"], ["생산자", "네구세 데벨라"], ["참여 농가", "약 700–800농가"]], "quote": "네구세 데벨라가 2019년 인수한 단체 스테이션에서 G1 등급 체리만 선별해, 펄핑 후 점액질을 최소한만 남긴 채 그늘 베드에서 사흘 안팎 말린 화이트 허니 로트입니다."}}, "eth-gedeb-danche-anaerobic": {"id": "eth-gedeb-danche-anaerobic", "no": "03", "cat": "single", "catName": "싱글 오리진", "name": "에티오피아 게뎁 단체 무산소 내추럴", "en": "Ethiopia Gedeb Danche Anaerobic Natural", "originLine": "Ethiopia · Anaerobic Natural", "notes": ["탠저린", "감귤", "쥬시", "슈가케인", "꽃향"], "cup": "탠저린과 감귤을 닮은 상큼한 과일의 단맛. 산미가 깔끔하고 쥬시한 과일즙을 마시는 듯 밝고 화사하며, 꽃향과 슈가케인의 단맛이 조화를 이룹니다.", "desc": ["단체 스테이션의 체리를 밀폐 탱크에서 산소를 줄여 발효한 뒤 내추럴로 건조한 로트입니다. 발효가 과해지지 않도록 온도와 시간을 세밀하게 잡아, 무산소 커피에서 흔한 발효향 대신 과일의 결을 살렸습니다.", "밀폐 발효로 과육의 결이 부드러워져 산미가 날카롭지 않고 감귤 껍질처럼 향긋합니다. 잘 익은 과일즙을 마시는 듯 밝고 화사하며, 슈가케인의 단맛이 뒤에서 받쳐 줍니다. 식으면 베리 쪽으로 기울고 단맛이 진해집니다."], "roast": {"profile": "노팝 · 1차 크랙 전 배출", "level": "라이트 · Agtron 84~88", "rest": "로스팅 후 5~7일 · 4주 이내", "drip": "1:15 · 91℃ · 2분 30초", "espresso": "1:2.5 · 92℃ · 28초", "note": "발효향이 살짝 올라오는 단계가 지나면 과즙이 또렷해집니다. 배전 5일 뒤부터 마시는 것을 권합니다."}, "origin": [["국가", "에티오피아 Ethiopia"], ["지역", "게데오 존 게뎁 · 단체 Danche 워싱 스테이션"], ["생산자·가공장", "네구세 데벨라 Neguesse Debela"], ["품종", "월리쇼·데가 등 재래종"], ["가공방식", "무산소 내추럴 (밀폐 발효 후 체리 건조)"], ["고도", "1,950~2,200m"], ["등급", "G1"]], "price": {"online": "33,000", "onlineLabel": "200 g", "store": "8,000", "storeLabel": "필터 한 잔"}, "buy": {"state": "soon", "label": "스마트스토어 구매하기", "sub": "오픈 준비 중"}, "status": "sale", "statusText": "", "day": "", "photos": {"hero": {"src": "danche-anaerobic-hero.jpg", "alt": "단테 워싱스테이션 발효조에서 파치먼트의 점액질을 확인하는 손", "credit": "코빈즈커피 · 게뎁 단테"}, "gallery": [{"src": "danche-anaerobic-team.jpg", "cap": "단테 워싱스테이션 입구 무산소 발효 탱크와 코빈즈·현지 팀"}, {"src": "danche-anaerobic-cherries.jpg", "cap": "무산소 발효 탱크에 채워진 완숙 커피 체리"}, {"src": "danche-anaerobic-ph.jpg", "cap": "발효조 pH와 24.1℃ 온도를 정밀 측정하는 현장"}, {"src": "danche-anaerobic-beds.jpg", "cap": "게뎁 산자락 아프리칸 베드 위 붉은 체리 건조"}], "note": "사진은 코빈즈커피 팀이 에티오피아 게뎁 단테 워싱스테이션을 방문했을 때 촬영한 현장 사진입니다."}, "profile": [["산미", 4.4], ["단맛", 4.6], ["플로럴", 4.2], ["바디", 3.6], ["클린컵", 4.2]], "story": {"place": "게데오 존 게뎁 · 단체(Danche) 워싱 스테이션", "stats": [["해발", "1,950–2,200 m"], ["생산자", "네구세 데벨라"], ["가공", "밀폐 무산소 발효"]], "quote": "네구세 데벨라의 단체 스테이션에서 완숙 체리를 밀폐 탱크로 무산소 발효해, 과한 발효향 없이 탠저린·감귤의 쥬시한 과즙감과 슈가케인의 단맛을 살린 내추럴 로트입니다."}}, "ken-kirinyaga-kamwangi-aa": {"id": "ken-kirinyaga-kamwangi-aa", "no": "04", "cat": "single", "catName": "싱글 오리진", "name": "케냐 키리냐가 캄왕기 AA 탑 풀리 워시드", "en": "Kenya Kirinyaga Kamwangi AA Top Fully Washed", "originLine": "Kenya · Fully Washed · AA Top", "notes": ["자몽", "만다린", "홍차", "흑설탕"], "cup": "달콤한 자몽과 만다린의 산미. 홍차를 닮은 진하고 묵직한 여운과 깊은 단맛, 다채로운 풍미를 즐길 수 있습니다.", "desc": ["케냐산 자락, 키리냐가 카운티 기추구의 캄왕기 커피 팩토리입니다. 뉴 응가리아마 협동조합 소속 1,500여 농가가 1,550~1,650m의 밭에서 기른 체리를 모아, 니아민디 강물로 세척하고 아프리칸 베드에서 2~3주 말립니다.", "AA 탑은 스크린 18 이상의 큰 콩만 골라낸 등급으로, 같은 밭에서도 향미가 더 진하게 모입니다. 케냐 특유의 힘 있는 산미를 그대로 담았고, 우유를 더해도 산미가 살아 있습니다. 한 모금 뒤 목에 남는 홍차 같은 여운이 이 커피의 중심입니다."], "roast": {"profile": "노팝 · 1차 크랙 전 배출", "level": "라이트 · Agtron 86~90", "rest": "로스팅 후 5~7일 · 4주 이내", "drip": "1:16 · 93℃ · 2분 40초", "espresso": "1:2.3 · 93℃ · 28초", "note": "산미가 강한 원두라 물 온도를 높게, 천천히 내리면 홍차 같은 여운이 살아납니다. 우유를 더한 음료에도 산미가 남습니다."}, "origin": [["국가", "케냐 Kenya"], ["지역", "키리냐가 카운티 기추구 · 캄왕기 Kamwangi 팩토리"], ["생산자·가공장", "뉴 응가리아마 농협 New Ngariama FCS (1,500여 소농)"], ["품종", "SL28 · SL34 중심 (루이루 11 · 바티안 일부)"], ["가공방식", "완전 수세 (24~36시간 발효 · 수침 · 아프리칸 베드)"], ["고도", "1,600~1,800m"], ["등급", "AA Top (스크린 18 이상)"]], "price": {"online": "25,000", "onlineLabel": "200 g", "store": "7,000", "storeLabel": "필터 한 잔"}, "buy": {"state": "soon", "label": "스마트스토어 구매하기", "sub": "오픈 준비 중"}, "status": "sale", "statusText": "", "day": ""}, "peru-santa-teresa-geisha": {"id": "peru-santa-teresa-geisha", "no": "05", "cat": "single", "catName": "싱글 오리진", "name": "페루 산타 테레사 게이샤 무산소 내추럴", "en": "Peru Santa Teresa Geisha Anaerobic Natural", "originLine": "Peru · Geisha · Anaerobic Natural", "notes": ["베리", "후르츠 칵테일", "벨벳", "꽃향"], "cup": "베리류의 산미와 후르츠 칵테일을 연상시키는 복합적인 향미. 과즙 같은 벨벳 질감에, 무산소 커피임에도 과하지 않은 산미와 게이샤 특유의 꽃향이 어우러져 내내 향기로운 여운이 이어집니다.", "desc": ["페루 북부 아마소나스, 루야의 캄포 레돈도. 마라뇬 강 오른쪽 기슭 해발 1,700m의 산타 테레사 농장은 안드레스 토레스가 2010년에 사들여 2018년부터 게이샤를 심은 밭입니다. 이 농장의 게이샤는 페루 컵 오브 엑설런스 2025에서 18위에 올랐습니다.", "체리를 탱크에서 무산소 발효한 뒤 서늘한 그늘에서 30~50일 천천히 건조합니다. 발효가 깊어 과육의 단맛이 진하게 배었고, 마시는 동안 산미가 서서히 물러나며 베리와 꽃의 층이 바뀝니다. 무산소 커피에서 흔한 발효향이 앞서지 않아 게이샤의 결이 그대로 남습니다."], "roast": {"profile": "노팝 · 1차 크랙 전 배출", "level": "라이트 · Agtron 86~90", "rest": "로스팅 후 5~7일 · 4주 이내", "drip": "1:16 · 91℃ · 2분 30초", "espresso": "1:2.5 · 92℃ · 27초", "note": "게이샤의 꽃향은 낮은 온도에서 더 잘 열립니다. 90~91℃로 천천히 내리고, 식은 잔의 향까지 확인해 보세요."}, "origin": [["국가", "페루 Peru"], ["지역", "아마소나스 주 루야 군 캄포 레돈도"], ["생산자·가공장", "안드레스 토레스 고이코체아 Andres Torres · Santa Teresa"], ["품종", "게이샤 Geisha"], ["가공방식", "무산소 내추럴 (그늘 30~50일 건조)"], ["고도", "1,680~1,780m"], ["비고", "페루 컵 오브 엑설런스 2025 18위"]], "price": {"online": "35,000", "onlineLabel": "200 g", "store": "8,500", "storeLabel": "필터 한 잔"}, "buy": {"state": "soon", "label": "스마트스토어 구매하기", "sub": "오픈 준비 중"}, "status": "sale", "statusText": "", "day": ""}, "cr-donmayo-la-loma-geisha": {"id": "cr-donmayo-la-loma-geisha", "no": "06", "cat": "single", "catName": "싱글 오리진", "name": "코스타리카 돈 마요 라 로마 게이샤 레드 허니", "en": "Costa Rica Don Mayo La Loma Geisha Red Honey", "originLine": "Costa Rica · Geisha · Red Honey", "notes": ["망고", "패션후르츠", "오렌지", "플로럴"], "cup": "망고와 패션후르츠를 닮은 열대과일의 향미와 깔끔한 오렌지의 산미가 게이샤 품종의 특성을 잘 보여줍니다. 화사한 플로럴 향이 오랫동안 이어집니다.", "desc": ["코스타리카 따라주, 보닐라 가문이 2003년 세운 돈 마요 마이크로밀입니다. 산 마르코와 레온 코르테스 일대의 10여 개 농장을 직접 관리하며 재배부터 가공까지 한곳에서 끝냅니다. 라 로마는 레온 코르테스 리아노 보니토의 해발 1,900m 밭으로, 이곳 게이샤가 2020년 코스타리카 컵 오브 엑설런스 1위를 차지했습니다.", "레드 허니는 겉껍질만 벗긴 체리를 점액질이 붙은 채 온실에서 2주가량 천천히 말립니다. 파치먼트가 붉게 물들 때까지 단맛을 안으로 들이는 방식입니다. 그래서 산미보다 단맛이 먼저 오고, 잔이 식으면 열대과일의 향이 더 짙어집니다. 게이샤의 화사한 향은 잔을 비울 때까지 이어집니다."], "roast": {"profile": "노팝 · 1차 크랙 전 배출", "level": "라이트미디엄 · Agtron 84~88", "rest": "로스팅 후 5~7일 · 4주 이내", "drip": "1:16 · 92℃ · 2분 30초", "espresso": "1:2.5 · 93℃ · 28초", "note": "레드 허니의 단맛을 살리려고 라이트보다 반 단계 더 가져갑니다. 산미와 단맛이 함께 서는 배전입니다."}, "origin": [["국가", "코스타리카 Costa Rica"], ["지역", "레온 코르테스 리아노 보니토 (따라주)"], ["생산자·가공장", "보닐라 가문 · 돈 마요 마이크로밀 (Finca La Loma)"], ["품종", "게이샤 Geisha"], ["가공방식", "레드 허니 (점액질 유지 · 온실 약 2주 건조)"], ["고도", "1,900m"], ["비고", "2020 코스타리카 컵 오브 엑설런스 1위 농장"]], "price": {"online": "38,000", "onlineLabel": "200 g", "store": "9,000", "storeLabel": "필터 한 잔"}, "buy": {"state": "soon", "label": "스마트스토어 구매하기", "sub": "오픈 준비 중"}, "status": "sale", "statusText": "", "day": ""}, "cr-donmayo-el-milagro-cinnamon": {"id": "cr-donmayo-el-milagro-cinnamon", "no": "07", "cat": "single", "catName": "싱글 오리진", "name": "코스타리카 돈 마요 엘 밀라그로 시나몬 무산소 내추럴", "en": "Costa Rica Don Mayo El Milagro Cinnamon Anaerobic Natural", "originLine": "Costa Rica · Cinnamon Anaerobic Natural", "notes": ["시나몬", "카푸치노", "캐러멜", "토피"], "cup": "은은한 시나몬 향이 부드럽게 퍼지며, 카푸치노를 떠올리게 하는 포근한 풍미와 달콤한 캐러멜 같은 여운이 남습니다.", "desc": ["엘 밀라그로는 돈 마요가 레온 코르테스에 둔 해발 1,850m 밭입니다. 체리를 탱크에 층층이 넣고 그 사이에 시나몬을 한 겹씩 얹은 뒤 밀폐해 나흘 동안 무산소 발효하고, 온실 파티오에서 12일가량 말립니다.", "체리와 함께 익힌 시나몬은 향이라기보다 단맛의 일부처럼 남습니다. 향신료가 앞서지 않도록 배전을 조금 더 가져가 미디엄에서 향과 단맛의 균형을 맞췄습니다. 우유를 더했을 때 시나몬이 가장 자연스럽고, 잔이 식으면 토피 쪽으로 기웁니다."], "roast": {"profile": "노팝 · 1차 크랙 전 배출", "level": "미디엄 · Agtron 76~80", "rest": "로스팅 후 5~7일 · 4주 이내", "drip": "1:15 · 90℃ · 2분 20초", "espresso": "1:2 · 91℃ · 27초", "note": "향신료 계열 원두는 너무 밝으면 시나몬이 따로 놉니다. 미디엄 배전에서 캐러멜 단맛과 향이 붙습니다."}, "origin": [["국가", "코스타리카 Costa Rica"], ["지역", "레온 코르테스 (따라주) · 엘 밀라그로 El Milagro"], ["생산자·가공장", "보닐라 가문 · 돈 마요 마이크로밀"], ["품종", "카투아이 Catuai"], ["가공방식", "시나몬 무산소 내추럴 (시나몬 층층 · 4일 밀폐 발효 · 온실 12일)"], ["고도", "1,850m"]], "price": {"online": "25,000", "onlineLabel": "200 g", "store": "7,000", "storeLabel": "필터 한 잔"}, "buy": {"state": "soon", "label": "스마트스토어 구매하기", "sub": "오픈 준비 중"}, "status": "sale", "statusText": "", "day": ""}, "co-los-patios-peach": {"id": "co-los-patios-peach", "no": "08", "cat": "weekly", "catName": "위클리 필터", "day": "MON · 월요일 · 피치", "name": "콜롬비아 로스 파티오스 피치 코퍼먼티드", "en": "Colombia Los Patios Peach Co-Fermented", "originLine": "Colombia · Co-Fermented", "notes": ["황도", "피치티", "트로피컬"], "cup": "황도와 피치티를 닮은 복숭아 향미에 트로피칼한 단맛이 도는 월요일의 필터.", "desc": ["로스 파티오스는 후일라 라 플라타에 2022년 문을 연 가공 전문 시설입니다. 지역 농가와 함께 발효와 코퍼먼티드 기법을 연구하는 곳으로, 체리를 12시간 무산소 발효한 뒤 펄핑해 복숭아 농축액과 48시간 함께 발효하고 12~16일 건조합니다.", "황도와 피치티를 닮은 복숭아 향미가 중심이고 트로피컬한 단맛이 뒤를 받칩니다. 향이 세게 튀지 않도록 과일의 결을 따라가는 정도로만 실었습니다. 한 주가 시작되는 월요일, 가장 먼저 내보내는 한 잔입니다."], "roast": {"profile": "노팝 · 1차 크랙 전 배출", "level": "라이트미디엄 · Agtron 80~84", "rest": "로스팅 후 4~6일 · 4주 이내", "drip": "1:15 · 91℃ · 2분 20초", "espresso": "1:2.5 · 92℃ · 27초", "note": "코퍼먼티드 향은 배전이 지나치면 잼처럼 뭉갑니다. 향과 산미가 같이 서는 지점에서 내립니다."}, "origin": [["국가", "콜롬비아 Colombia"], ["지역", "라 플라타, 후일라 La Plata, Huila"], ["생산자·가공장", "로스 파티오스 Los Patios (2022년 설립 가공 전문 시설)"], ["품종", "블렌드 Blend"], ["가공방식", "코퍼먼티드 (복숭아 · 12시간 무산소 → 48시간 공동발효)"], ["고도", "1,600~1,900m"], ["매장 안내", "월요일 필터 6,000원 · 그 외 요일 7,000원"]], "price": {"online": "30,000", "onlineLabel": "200 g", "store": "6,000", "storeLabel": "필터 한 잔 (월요일)", "storeSub": "그 외 요일 7,000원"}, "buy": {"state": "soon", "label": "스마트스토어 구매하기", "sub": "오픈 준비 중"}, "status": "sale", "statusText": ""}, "co-los-patios-berry": {"id": "co-los-patios-berry", "no": "09", "cat": "weekly", "catName": "위클리 필터", "day": "TUE · 화요일 · 베리", "name": "콜롬비아 로스 파티오스 베리 코퍼먼티드", "en": "Colombia Los Patios Berry Co-Fermented", "originLine": "Colombia · Co-Fermented", "notes": ["딸기시럽", "라즈베리", "포도젤리"], "cup": "딸기시럽과 라즈베리, 포도젤리를 닮은 붉은 베리의 산뜻한 단맛이 차오르는 화요일의 필터.", "desc": ["로스 파티오스의 베리 로트입니다. 같은 시설에서 체리를 무산소 발효한 뒤 펄핑하고, 베리 계열 농축액과 함께 공동발효해 붉은 과일의 향을 안으로 들입니다.", "딸기시럽과 라즈베리, 포도젤리를 닮은 산뜻한 단맛이 차오릅니다. 잔이 식으면 잼 같은 농도가 더 또렷해지고, 산미는 베리의 씨앗처럼 톡톡 튀는 정도로만 남습니다."], "roast": {"profile": "노팝 · 1차 크랙 전 배출", "level": "라이트미디엄 · Agtron 80~84", "rest": "로스팅 후 4~6일 · 4주 이내", "drip": "1:15 · 91℃ · 2분 20초", "espresso": "1:2.5 · 92℃ · 27초", "note": "베리 계열은 물 온도가 높으면 발효향이 앞섭니다. 90~91℃에서 향과 단맛의 균형을 잡습니다."}, "origin": [["국가", "콜롬비아 Colombia"], ["지역", "라 플라타, 후일라 La Plata, Huila"], ["생산자·가공장", "로스 파티오스 Los Patios (2022년 설립 가공 전문 시설)"], ["품종", "블렌드 Blend"], ["가공방식", "코퍼먼티드 (베리 · 무산소 발효 후 공동발효)"], ["고도", "1,600~1,900m"], ["매장 안내", "화요일 필터 6,000원 · 그 외 요일 7,000원"]], "price": {"online": "30,000", "onlineLabel": "200 g", "store": "6,000", "storeLabel": "필터 한 잔 (화요일)", "storeSub": "그 외 요일 7,000원"}, "buy": {"state": "soon", "label": "스마트스토어 구매하기", "sub": "오픈 준비 중"}, "status": "sale", "statusText": ""}, "co-los-patios-cherry": {"id": "co-los-patios-cherry", "no": "10", "cat": "weekly", "catName": "위클리 필터", "day": "WED · 수요일 · 체리", "name": "콜롬비아 로스 파티오스 체리 코퍼먼티드", "en": "Colombia Los Patios Cherry Co-Fermented", "originLine": "Colombia · Co-Fermented", "notes": ["체리캔디", "닥터페퍼", "스파클링"], "cup": "체리캔디와 닥터페퍼, 스파클링을 닮은 톡 쏘는 체리의 향미가 수요일을 깨우는 필터.", "desc": ["로스 파티오스의 체리 로트입니다. 체리를 무산소로 먼저 발효해 과육의 결을 풀어 두고, 펄핑한 뒤 체리 농축액과 함께 공동발효합니다.", "체리캔디의 달콤함 뒤에 닥터페퍼 같은 향신료의 기운이 스치고, 탄산이 오르는 듯한 청량감이 남습니다. 한 주의 가운데에서 가장 리듬이 좋은 한 잔입니다."], "roast": {"profile": "노팝 · 1차 크랙 전 배출", "level": "라이트미디엄 · Agtron 80~84", "rest": "로스팅 후 4~6일 · 4주 이내", "drip": "1:15 · 91℃ · 2분 20초", "espresso": "1:2.5 · 92℃ · 27초", "note": "향신료와 청량감이 살아 있는 배전입니다. 아이스로 내리면 체리의 톡 쏘는 결이 더 분명해집니다."}, "origin": [["국가", "콜롬비아 Colombia"], ["지역", "라 플라타, 후일라 La Plata, Huila"], ["생산자·가공장", "로스 파티오스 Los Patios (2022년 설립 가공 전문 시설)"], ["품종", "블렌드 Blend"], ["가공방식", "코퍼먼티드 (체리 · 무산소 발효 후 공동발효)"], ["고도", "1,600~1,900m"], ["매장 안내", "수요일 필터 6,000원 · 그 외 요일 7,000원"]], "price": {"online": "30,000", "onlineLabel": "200 g", "store": "6,000", "storeLabel": "필터 한 잔 (수요일)", "storeSub": "그 외 요일 7,000원"}, "buy": {"state": "soon", "label": "스마트스토어 구매하기", "sub": "오픈 준비 중"}, "status": "sale", "statusText": ""}, "co-capilla-rosario-coconut": {"id": "co-capilla-rosario-coconut", "no": "11", "cat": "weekly", "catName": "위클리 필터", "day": "THU · 목요일 · 코코넛", "name": "콜롬비아 카페 로사리오 코코넛 코퍼먼티드", "en": "Colombia Capilla Rosario Coconut Co-Fermented", "originLine": "Colombia · Co-Fermented", "notes": ["코코넛칩", "코코넛밀크", "요거트"], "cup": "코코넛칩과 코코넛밀크, 요거트를 닮은 부드럽고 크리미한 단맛의 목요일 필터.", "desc": ["카페 로사리오는 콜롬비아 안티오키아 메데진 도심에 있는 약 45ha 농장입니다. 호세 데이비드가 6만 5천 그루를 직접 관리하며, 체리를 사흘가량 탱크에서 자연 발효한 뒤 펄핑해 과일 발효액과 함께 산소를 제한한 상태에서 3~5일 더 발효합니다.", "코코넛칩과 코코넛밀크, 요거트를 닮은 부드럽고 크리미한 단맛입니다. 향이 달콤해도 바디가 가볍지 않아, 우유를 넣지 않은 필터로도 충분히 질감이 있습니다."], "roast": {"profile": "노팝 · 1차 크랙 전 배출", "level": "라이트미디엄 · Agtron 80~84", "rest": "로스팅 후 4~6일 · 4주 이내", "drip": "1:15 · 91℃ · 2분 20초", "espresso": "1:2.5 · 92℃ · 27초", "note": "코코넛 향은 배전이 짧으면 풋내처럼 느껴집니다. 향과 고소함이 겹치는 지점에서 내립니다."}, "origin": [["국가", "콜롬비아 Colombia"], ["지역", "메데진, 안티오키아 Medellín, Antioquia"], ["생산자·가공장", "카페 로사리오 Cafe Rosario · 호세 데이비드 José David (약 45ha)"], ["품종", "블렌드 Blend"], ["가공방식", "코퍼먼티드 (코코넛 · 3일 자연발효 → 3~5일 제한 발효)"], ["고도", "1,650~2,000m"], ["매장 안내", "목요일 필터 6,000원 · 그 외 요일 7,000원"]], "price": {"online": "30,000", "onlineLabel": "200 g", "store": "6,000", "storeLabel": "필터 한 잔 (목요일)", "storeSub": "그 외 요일 7,000원"}, "buy": {"state": "soon", "label": "스마트스토어 구매하기", "sub": "오픈 준비 중"}, "status": "sale", "statusText": ""}, "co-capilla-rosario-lychee": {"id": "co-capilla-rosario-lychee", "no": "12", "cat": "weekly", "catName": "위클리 필터", "day": "FRI · 금요일 · 리치", "name": "콜롬비아 카페 로사리오 리치 코퍼먼티드", "en": "Colombia Capilla Rosario Lychee Co-Fermented", "originLine": "Colombia · Co-Fermented", "notes": ["리치", "람부탄", "쥬시"], "cup": "리치와 람부탄의 쥬시한 과즙이 화사하게 퍼지는 금요일의 필터.", "desc": ["카페 로사리오의 리치 로트입니다. 사흘가량 자연 발효한 체리를 펄핑해, 리치와 유기산·설탕·이스트로 만든 발효액에 오래 이어온 마더 브로스를 더해 3~5일 제한 발효합니다. 마지막은 자연 건조와 기계 건조를 병행해 마무리합니다.", "리치와 람부탄의 쥬시한 과즙이 화사하게 퍼지고, 아카시아의 은은한 꽃향과 요거트 같은 부드러운 산미가 뒤따릅니다. 향이 화려한데도 목에 걸리는 느낌 없이 깔끔하게 넘어갑니다."], "roast": {"profile": "노팝 · 1차 크랙 전 배출", "level": "라이트미디엄 · Agtron 80~84", "rest": "로스팅 후 4~6일 · 4주 이내", "drip": "1:15 · 90℃ · 2분 20초", "espresso": "1:2.5 · 92℃ · 27초", "note": "화려한 향이 중심인 원두입니다. 물 온도를 90℃로 낮추면 향이 더 맑게 열립니다."}, "origin": [["국가", "콜롬비아 Colombia"], ["지역", "메데진, 안티오키아 Medellín, Antioquia"], ["생산자·가공장", "카페 로사리오 Cafe Rosario · 호세 데이비드 José David (약 45ha)"], ["품종", "블렌드 Blend"], ["가공방식", "코퍼먼티드 (리치 · 3일 자연발효 → 3~5일 제한 발효)"], ["고도", "1,650~2,000m"], ["매장 안내", "금요일 필터 6,000원 · 그 외 요일 7,000원"]], "price": {"online": "30,000", "onlineLabel": "200 g", "store": "6,000", "storeLabel": "필터 한 잔 (금요일)", "storeSub": "그 외 요일 7,000원"}, "buy": {"state": "soon", "label": "스마트스토어 구매하기", "sub": "오픈 준비 중"}, "status": "sale", "statusText": ""}, "co-guacobia-strawberry": {"id": "co-guacobia-strawberry", "no": "13", "cat": "weekly", "catName": "위클리 필터", "day": "SAT · 토요일 · 딸기", "name": "콜롬비아 과코비아 스트로베리 코퍼먼티드", "en": "Colombia Guacobia Strawberry Co-Fermented", "originLine": "Colombia · Co-Fermented", "notes": ["딸기", "스크류바", "딸기잼"], "cup": "딸기와 스크류바, 딸기잼을 닮은 진하고 달콤한 향미의 토요일 필터.", "desc": ["과코비아는 후일라 시베리아(아세베도)의 핑크버번 농장입니다. 체리를 36시간 무산소 발효한 뒤 펄핑해 24시간 산화시키고, 딸기 무스트와 함께 밀폐 탱크에서 48시간 공동발효한 다음 7~12일 건조합니다.", "딸기와 스크류바, 딸기잼을 닮은 진하고 달콤한 향미입니다. 핑크버번 특유의 부드러운 질감이 단맛을 길게 끌고 갑니다. 아이스로 내리면 딸기의 청량한 쪽이, 따뜻하게 내리면 잼의 농도가 살아납니다."], "roast": {"profile": "노팝 · 1차 크랙 전 배출", "level": "라이트미디엄 · Agtron 80~84", "rest": "로스팅 후 4~6일 · 4주 이내", "drip": "1:15 · 91℃ · 2분 20초", "espresso": "1:2.5 · 92℃ · 27초", "note": "핑크버번은 배전이 지나치면 단맛이 뭉툭해집니다. 붉은 과일의 결이 남는 지점에서 내립니다."}, "origin": [["국가", "콜롬비아 Colombia"], ["지역", "시베리아, 아세베도, 후일라 Siberia, Acevedo, Huila"], ["생산자·가공장", "과코비아 Guacobia"], ["품종", "핑크버번 Pink Bourbon"], ["가공방식", "코퍼먼티드 (딸기 무스트 · 36시간 무산소 → 24시간 산화 → 48시간 공동발효)"], ["고도", "1,550~1,600m"], ["매장 안내", "토요일 필터 6,000원 · 그 외 요일 7,000원"]], "price": {"online": "30,000", "onlineLabel": "200 g", "store": "6,000", "storeLabel": "필터 한 잔 (토요일)", "storeSub": "그 외 요일 7,000원"}, "buy": {"state": "soon", "label": "스마트스토어 구매하기", "sub": "오픈 준비 중"}, "status": "sale", "statusText": ""}, "co-capilla-rosario-watermelon": {"id": "co-capilla-rosario-watermelon", "no": "14", "cat": "weekly", "catName": "위클리 필터", "day": "SUN · 일요일 · 수박", "name": "콜롬비아 카페 로사리오 워터멜론 코퍼먼티드", "en": "Colombia Capilla Rosario Watermelon Co-Fermented", "originLine": "Colombia · Co-Fermented", "notes": ["수박", "참외", "멜론", "오이"], "cup": "수박과 참외, 멜론에 오이의 산뜻함을 더한 쥬시한 일요일의 필터.", "desc": ["카페 로사리오의 수박 로트입니다. 사흘가량 자연 발효한 체리를 펄핑해 수박 발효액과 함께 3~5일 제한 발효하고, 자연 건조와 기계 건조를 병행해 마무리합니다.", "수박과 참외, 멜론에 오이의 산뜻함을 더한 쥬시한 향미입니다. 단맛이 무겁지 않고 물처럼 맑게 지나가서, 기온이 오르는 날 가장 시원하게 느껴지는 한 잔입니다."], "roast": {"profile": "노팝 · 1차 크랙 전 배출", "level": "라이트미디엄 · Agtron 80~84", "rest": "로스팅 후 4~6일 · 4주 이내", "drip": "1:15 · 90℃ · 2분 20초", "espresso": "1:2.5 · 92℃ · 27초", "note": "향이 가볍고 맑은 원두입니다. 물 온도를 낮추고 천천히 내리면 수박의 결이 흐려지지 않습니다."}, "origin": [["국가", "콜롬비아 Colombia"], ["지역", "메데진, 안티오키아 Medellín, Antioquia"], ["생산자·가공장", "카페 로사리오 Cafe Rosario · 호세 데이비드 José David (약 45ha)"], ["품종", "블렌드 Blend"], ["가공방식", "코퍼먼티드 (수박 · 3일 자연발효 → 3~5일 제한 발효)"], ["고도", "1,650~2,000m"], ["매장 안내", "일요일 필터 6,000원 · 그 외 요일 7,000원"]], "price": {"online": "30,000", "onlineLabel": "200 g", "store": "6,000", "storeLabel": "필터 한 잔 (일요일)", "storeSub": "그 외 요일 7,000원"}, "buy": {"state": "soon", "label": "스마트스토어 구매하기", "sub": "오픈 준비 중"}, "status": "sale", "statusText": ""}, "eth-bensa-keramo-decaf": {"id": "eth-bensa-keramo-decaf", "no": "15", "cat": "decaf", "catName": "디카페인", "status": "soldout", "statusText": "일시 품절 · 내년 상반기 재입고 예정", "name": "에티오피아 시다마 벤사 케라모 디카페인", "en": "Ethiopia Sidama Bensa Keramo Decaffeinated · Made in Korea by Cobeans", "originLine": "Ethiopia · Decaf", "notes": ["달콤함", "밝은 과일", "꽃향"], "cup": "국내 최초 카페인 제거 설비를 갖춘 코빈즈커피에서 가공한 에티오피아 디카페인. 케라모 커피 특유의 달콤함과 밝고 화사한 향미가 은은하게 어우러집니다.", "desc": ["시다마 벤사 케라모 마을의 74158 워시드 생두를, 국내에 카페인 제거 설비를 갖춘 코빈즈커피에서 디카페인으로 가공했습니다. 생두의 산지와 품종을 그대로 두고 카페인만 걷어냅니다.", "케라모의 단맛은 설탕보다 말린 과일에 가깝습니다. 디카페인이라 향이 비지 않도록 배전을 한 단계 더 가져가 단맛과 바디를 채웠고, 늦은 밤에도 부담 없이 마시기 좋습니다."], "roast": {"profile": "노팝 · 1차 크랙 전 배출", "level": "라이트미디엄 · Agtron 80~84", "rest": "로스팅 후 6~8일 · 4주 이내", "drip": "1:15 · 91℃ · 2분 20초", "espresso": "1:2 · 92℃ · 27초", "note": "디카페인 생두는 조직이 무르게 가는 편이라 열량을 낮춰 천천히 익힙니다. 배전 6일 뒤부터 향이 안정됩니다."}, "origin": [["국가", "에티오피아 Ethiopia"], ["지역", "시다마 벤사 · 케라모 Keramo"], ["생산자·가공장", "코빈즈커피 Cobeans (국내 카페인 제거 시설)"], ["품종", "74158"], ["가공방식", "워시드 후 디카페인"], ["고도", "2,000~2,300m"], ["상태", "일시 품절 · 내년 상반기 재입고 예정"]], "price": {"online": "23,000", "onlineLabel": "200 g", "store": "6,500", "storeLabel": "필터 한 잔", "note": "참고가"}, "buy": {"state": "soldout", "label": "일시 품절", "sub": "내년 상반기 재입고 예정"}, "day": ""}, "co-huila-ea-decaf": {"id": "co-huila-ea-decaf", "no": "16", "cat": "decaf", "catName": "디카페인", "name": "콜롬비아 후일라 EA 디카페인", "en": "Colombia Huila EA Decaffeinated", "originLine": "Colombia · Decaf", "notes": ["시트러스", "브라운 슈가", "로스티드 넛츠", "그래놀라"], "cup": "시트러스와 브라운 슈가, 로스티드 넛츠의 고소한 단맛. 매일 마시기 좋은 담백한 디카페인입니다.", "desc": ["콜롬비아 후일라의 생두를 EA(에틸 아세테이트) 방식으로 디카페인한 커피입니다. 합성 용매가 아니라 과일에도 있는 에스테르 계열 성분으로 카페인을 녹여내는 방식이라, 산지의 단맛과 바디가 비교적 그대로 남습니다.", "시트러스와 브라운 슈가, 로스티드 넛츠와 그래놀라 같은 고소한 단맛이 중심입니다. 향이 화려하기보다 매일 마시기 좋은 쪽에 가깝고, 우유를 더해도 단맛이 흐려지지 않습니다."], "roast": {"profile": "노팝 · 1차 크랙 전 배출", "level": "미디엄 · Agtron 76~80", "rest": "로스팅 후 6~8일 · 4주 이내", "drip": "1:15 · 90℃ · 2분 20초", "espresso": "1:2.2 · 91℃ · 27초", "note": "디카페인은 향보다 단맛과 바디로 승부합니다. 미디엄 배전에서 고소함과 캐러멜 단맛이 안정됩니다."}, "origin": [["국가", "콜롬비아 Colombia"], ["지역", "후일라 Huila"], ["생산자·가공장", "후일라 지역 농가 · EA 디카페인 가공"], ["품종", "블렌드 Blend"], ["가공방식", "EA 디카페인 (에틸 아세테이트)"], ["고도", "1,500~2,000m"]], "price": {"online": "23,000", "onlineLabel": "200 g", "store": "6,500", "storeLabel": "필터 한 잔"}, "buy": {"state": "soon", "label": "스마트스토어 구매하기", "sub": "오픈 준비 중"}, "status": "sale", "statusText": "", "day": ""}}};</script>
+<script>/* 오리진하우스 원두 상세 — 공통 렌더러 (index.html 상세 뷰 · bean.html 이 함께 씀) */
+window.ORIGIN_HAUS_RENDER = (function(){
+  "use strict";
+  var CAT_EN = {single:'SINGLE ORIGIN', weekly:'WEEKLY FILTER', decaf:'DECAF'};
+
+  var ICON_DRIP = '<svg class="bvr-ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h22L18.5 19.6V26h-5V19.6z"/><path d="M9.6 10.5h12.8"/><path d="M16 29.4v1.2"/><path d="M11.5 29.4h9"/></svg>';
+  var ICON_ESP = '<svg class="bvr-ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h16v7.5A8 8 0 0 1 14 26.5h0a8 8 0 0 1-8-8z"/><path d="M22 13.5h3a3 3 0 0 1 0 6h-3"/><path d="M4 29.5h20"/><path d="M10 7.5h8"/></svg>';
+
+  function esc(s){
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function originVal(b, key){
+    var rows = b.origin || [];
+    for (var i = 0; i < rows.length; i++){ if (rows[i][0] === key) return rows[i][1]; }
+    return '';
+  }
+  function badges(b){
+    var out = [];
+    if (CAT_EN[b.cat]) out.push(CAT_EN[b.cat]);
+    var parts = String(b.originLine || '').split('·').map(function(s){ return s.trim(); }).filter(Boolean);
+    if (parts.length > 1) out.push(parts.slice(1).join(' · ').toUpperCase());
+    var g = originVal(b, '등급');
+    var grade = g ? g.split('(')[0].trim().toUpperCase() : '';
+    if (grade && out.join(' ').indexOf(grade) === -1) out.push(grade);
+    var a = originVal(b, '고도');
+    if (a){
+      a = a.replace(/\s+/g, '').replace(/~/g, '–').replace(/(\d)m$/i, '$1 m');
+      out.push(a);
+    }
+    return out;
+  }
+  function oneDecimal(v){ return (Math.round(v * 10) / 10).toFixed(1); }
+
+  /* ── 히어로 ── */
+  function hero(b){
+    var p = b.photos && b.photos.hero;
+    var h = '<header class="bvh' + (p ? '' : ' is-plain') + '">';
+    if (p){
+      h += '<div class="bvh-media"><img src="' + esc(p.src) + '" alt="' + esc(p.alt || '') + '" decoding="async"></div>';
+    }
+    h += '<div class="bvh-veil" aria-hidden="true"></div>';
+    h += '<div class="bvh-top"><p class="bvh-badges">';
+    badges(b).forEach(function(t, i){
+      h += '<span class="bd' + (i === 0 ? ' bd-solid' : '') + '">' + esc(t) + '</span>';
+    });
+    h += '</p><span class="bvh-no" aria-hidden="true">' + esc(b.no) + '</span></div>';
+    h += '<div class="bvh-body">';
+    if (b.day) h += '<p class="bvh-day">' + esc(b.day) + '</p>';
+    h += '<h1 class="bvh-title" id="bv-title">' + esc(b.name) + '</h1>';
+    h += '<p class="bvh-en">' + esc(b.en) + '</p>';
+    if (b.status === 'soldout'){
+      h += '<p class="bvh-status"><span class="dot" aria-hidden="true"></span>' + esc(b.statusText) + '</p>';
+    }
+    h += '<div class="bvh-price">';
+    if (b.priceType === 'list' && b.priceList){
+      b.priceList.forEach(function(pl){
+        h += '<span class="pg"><em>' + esc(pl.label) + '</em><b>' + esc(pl.amount) + '<i>원</i></b></span>';
+      });
+    } else if (b.price){
+      h += '<span class="pg"><em>온라인 ' + esc(b.price.onlineLabel) + '</em><b>' + esc(b.price.online) + '<i>원</i></b></span>';
+      h += '<span class="pg"><em>매장 ' + esc(b.price.storeLabel) + '</em><b>' + esc(b.price.store) + '<i>원</i></b></span>';
+      if (b.price.storeSub) h += '<span class="pg pg-sub"><em>' + esc(b.price.storeSub) + '</em><b></b></span>';
+      if (b.price.note) h += '<span class="pg pg-sub"><em>' + esc(b.price.note) + '</em><b></b></span>';
+    }
+    h += '</div>';
+    if (p && p.credit) h += '<p class="bvh-credit">Photo — ' + esc(p.credit) + '</p>';
+    h += '</div></header>';
+    return h;
+  }
+
+  /* ── 01 컵노트 + 향미 밸런스 ── */
+  function flavor(b){
+    var h = '<section class="bv-sec"><p class="bv-cap"><b>01</b>Cup Note · 컵노트</p>';
+    h += '<div class="bv-tags">';
+    (b.notes || []).forEach(function(n){ h += '<span class="bv-tag">' + esc(n) + '</span>'; });
+    h += '</div>';
+    if (b.cup) h += '<p class="bv-p bv-lead">' + esc(b.cup) + '</p>';
+    if (b.profile && b.profile.length){
+      h += '<div class="bvm" role="list" aria-label="향미 밸런스 (5점 기준)">';
+      b.profile.forEach(function(r){
+        var v = Math.max(0, Math.min(5, Number(r[1]) || 0));
+        h += '<div class="bvm-row" role="listitem"><span class="k">' + esc(r[0]) + '</span>';
+        h += '<span class="t"><span class="f" style="--w:' + (v / 5 * 100).toFixed(0) + '%"></span></span>';
+        h += '<span class="v">' + esc(oneDecimal(v)) + '</span></div>';
+      });
+      h += '</div><p class="bv-fine">향미 밸런스는 5점 기준입니다. 오리진하우스가 같은 생두로 여러 번 내려 보며 정리한 컵의 값입니다.</p>';
+    }
+    h += '</section>';
+    return h;
+  }
+
+  /* ── 02 산지와 사람 ── */
+  function story(b){
+    var h = '<section class="bv-sec"><p class="bv-cap"><b>02</b>Story · 산지와 사람</p>';
+    if (b.story && b.story.place) h += '<p class="bv-place">' + esc(b.story.place) + '</p>';
+    (b.desc || []).forEach(function(p){ h += '<p class="bv-p">' + esc(p) + '</p>'; });
+    if (b.story && b.story.quote) h += '<blockquote class="bv-quote">' + esc(b.story.quote) + '</blockquote>';
+    if (b.story && b.story.stats && b.story.stats.length){
+      h += '<dl class="bvst">';
+      b.story.stats.forEach(function(s){
+        h += '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>';
+      });
+      h += '</dl>';
+    }
+    var g = (b.photos && b.photos.gallery) || [];
+    if (g.length){
+      h += '<div class="bvg">';
+      g.forEach(function(p){
+        h += '<figure' + (p.wide ? ' class="wide"' : '') + '>';
+        h += '<img src="' + esc(p.src) + '" alt="' + esc(p.cap || '') + '" loading="lazy" decoding="async">';
+        h += '<figcaption>' + esc(p.cap || '') + (p.credit ? '<span class="cr">' + esc(p.credit) + '</span>' : '') + '</figcaption>';
+        h += '</figure>';
+      });
+      h += '</div>';
+      if (b.photos.note) h += '<p class="bv-fine">' + esc(b.photos.note) + '</p>';
+    }
+    h += '</section>';
+    return h;
+  }
+
+  /* ── 03 배전도 (인라인 SVG 스펙트럼) ── */
+  function agtron(b){
+    var lv = (b.roast && b.roast.level) || '';
+    var m = /Agtron\s*([\d.]+)\s*(?:[~\-–]\s*([\d.]+))?/i.exec(lv);
+    var short = lv.replace(/\s*[·,]?\s*Agtron[\s\S]*$/i, '').trim();
+    if (!short) short = lv;
+    var h = '<div class="bva"><div class="bva-head"><span>배전도 · Roast Level</span>';
+    h += '<span class="lv">' + esc(short) + '</span></div>';
+    if (m){
+      var a1 = parseFloat(m[1]), a2 = m[2] ? parseFloat(m[2]) : a1;
+      var lo = Math.min(a1, a2), hi = Math.max(a1, a2);
+      var pos = function(v){ return Math.max(0, Math.min(100, (100 - v) / 45 * 100)); };
+      var left = pos(hi), width = Math.max(1.6, pos(lo) - left);
+      var gid = 'agx-' + (b.no || 'x');
+      h += '<svg class="bva-svg" viewBox="0 0 100 26" preserveAspectRatio="none" role="img" aria-label="배전도 Agtron ' + esc(lo === hi ? String(lo) : lo + '에서 ' + hi) + '">';
+      h += '<defs><linearGradient id="' + esc(gid) + '" x1="0" y1="0" x2="1" y2="0">';
+      h += '<stop offset="0" stop-color="#F0E2C9"/><stop offset=".22" stop-color="#E3C49B"/>';
+      h += '<stop offset=".48" stop-color="#C89A64"/><stop offset=".72" stop-color="#8C5833"/>';
+      h += '<stop offset="1" stop-color="#46260F"/></linearGradient></defs>';
+      h += '<rect width="100" height="26" fill="url(#' + esc(gid) + ')"/>';
+      [90, 80, 70, 60].forEach(function(v){
+        var x = pos(v).toFixed(2);
+        h += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="26" stroke="#231B18" stroke-opacity=".32" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+      });
+      h += '<rect x="' + left.toFixed(2) + '" y="0" width="' + width.toFixed(2) + '" height="26" fill="#FBF4E7" fill-opacity=".3" stroke="#25100A" stroke-width="1.6" vector-effect="non-scaling-stroke"/>';
+      h += '</svg>';
+      h += '<div class="bva-scale"><span>라이트</span><span>미디엄</span><span>다크</span></div>';
+      h += '<p class="bva-num">AGTRON ' + esc(lo === hi ? String(lo) : lo + '–' + hi) + '</p>';
+    } else {
+      h += '<p class="bva-num">' + esc(lv) + '</p>';
+    }
+    return h + '</div>';
+  }
+
+  /* ── 03 추출 카드 ── */
+  function recipeCard(icon, title, sub, spec){
+    var parts = String(spec || '').split('·').map(function(s){ return s.trim(); }).filter(Boolean).slice(0, 3);
+    var labels = ['비율', '온도', '시간'];
+    var h = '<div class="bvr-c">' + icon;
+    h += '<div><p class="bvr-k">' + esc(title) + '</p><p class="bvr-n">' + esc(sub) + '</p></div>';
+    h += '<div class="bvr-stats">';
+    parts.forEach(function(p, i){
+      h += '<span><i>' + esc(labels[i] || '') + '</i><b>' + esc(p) + '</b></span>';
+    });
+    h += '</div></div>';
+    return h;
+  }
+
+  /* ── 03 노팝 로스팅 ── */
+  function roast(b){
+    var r = b.roast || {};
+    var h = '<section class="bv-sec"><p class="bv-cap"><b>03</b>Roasting &amp; Brew · 로스팅과 추출</p>';
+    if (r.profile) h += '<h2 class="bv-h2">' + esc(r.profile) + '</h2>';
+    h += agtron(b);
+    h += '<dl class="bv-roast">';
+    if (r.level) h += '<div><dt>권장 배전도</dt><dd>' + esc(r.level) + '</dd></div>';
+    if (r.rest) h += '<div><dt>상미 기간</dt><dd>' + esc(r.rest) + '</dd></div>';
+    h += '</dl>';
+    h += '<div class="bvr">';
+    if (r.drip) h += recipeCard(ICON_DRIP, 'Hand Drip', '핸드드립', r.drip);
+    if (r.espresso) h += recipeCard(ICON_ESP, 'Espresso', '에스프레소', r.espresso);
+    h += '</div>';
+    if (r.note) h += '<p class="bv-fine">' + esc(r.note) + '</p>';
+    h += '<p class="bv-fine">1차 크랙을 일으키지 않고 조직의 틈을 최소화하는 노팝 로스팅으로 볶습니다. 배전도와 추출 값은 오리진하우스가 같은 생두로 여러 번 내려 보며 잡은 권장 기준입니다.</p>';
+    h += '</section>';
+    return h;
+  }
+
+  /* ── 04 산지 스펙 ── */
+  function origin(b){
+    var h = '<section class="bv-sec"><p class="bv-cap"><b>04</b>Origin · 산지 정보</p><table class="bv-table"><tbody>';
+    (b.origin || []).forEach(function(r){
+      h += '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>';
+    });
+    h += '</tbody></table></section>';
+    return h;
+  }
+
+  /* ── 구매 ── */
+  function buy(b){
+    var h = '<section class="bv-buy-block">';
+    var bu = b.buy || {};
+    if (bu.state === 'soldout'){
+      h += '<div class="bv-buy is-soldout"><b>' + esc(bu.label) + '</b><span>' + esc(bu.sub) + '</span></div>';
+    } else if (bu.state === 'link' && bu.url){
+      h += '<a class="bv-buy is-link" href="' + esc(bu.url) + '" rel="noopener"><b>' + esc(bu.label) + '</b><span>' + esc(bu.sub) + '</span></a>';
+      h += '<p class="bv-store-note">매장에서는 원두 200 g과 필터 한 잔으로 바로 만나보실 수 있습니다.</p>';
+    } else {
+      h += '<div class="bv-buy is-soon" aria-disabled="true"><b>' + esc(bu.label) + '</b><span>' + esc(bu.sub) + '</span></div>';
+      h += '<p class="bv-store-note">매장에서는 원두 200 g과 필터 한 잔으로 바로 만나보실 수 있습니다. 온라인 판매는 네이버 스마트스토어 오픈과 함께 열립니다.</p>';
+    }
+    h += '</section>';
+    return h;
+  }
+
+  /* ── 이전·다음 ── */
+  function nav(b, DATA, mode){
+    var i = DATA.order.indexOf(b.id);
+    var prev = i > 0 ? DATA.order[i - 1] : null;
+    var next = (i >= 0 && i < DATA.order.length - 1) ? DATA.order[i + 1] : null;
+    var h = '<nav class="bv-nav" aria-label="다른 원두">';
+    function item(id, cls, dir, name){
+      if (mode === 'page'){
+        return '<a class="' + cls + '" href="bean.html?id=' + encodeURIComponent(id) + '"><span class="dir">' + dir + '</span><span class="nm">' + esc(name) + '</span></a>';
+      }
+      return '<button type="button" class="' + cls + '" data-bv-go="' + esc(id) + '"><span class="dir">' + dir + '</span><span class="nm">' + esc(name) + '</span></button>';
+    }
+    if (prev) h += item(prev, '', '← 이전 원두', DATA.beans[prev].name);
+    if (next) h += item(next, 'item next', '다음 원두 →', DATA.beans[next].name);
+    else if (prev) h += item(DATA.order[0], 'item next', '처음 원두 →', DATA.beans[DATA.order[0]].name);
+    return h + '</nav>';
+  }
+
+  function render(b, opt){
+    opt = opt || {};
+    var DATA = opt.data || window.ORIGIN_HAUS_BEANS;
+    if (!b || !DATA) return '';
+    return hero(b) + '<div class="bv-wrap">' +
+      flavor(b) + story(b) + roast(b) + origin(b) + buy(b) + nav(b, DATA, opt.mode) +
+      '</div>';
+  }
+
+  return render;
+})();
+
+(function(){
+  "use strict";
+  var DATA = window.ORIGIN_HAUS_BEANS;
+  var render = window.ORIGIN_HAUS_RENDER;
+  var view = document.getElementById('bean-view');
+  var frame = document.getElementById('bv-frame');
+  var index = document.getElementById('bv-index');
+  if (!DATA || !render || !view || !frame) return;
+  var BAR = '<div class="bv-bar"><a class="bv-back" href="index.html"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>오리진하우스</a><span class="bv-brand">Origin Haus · Bean</span></div>';
+
+  function esc(s){
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function buildIndex(){
+    if (!index) return;
+    var groups = [['single','싱글 오리진'],['weekly','위클리 필터'],['decaf','디카페인']];
+    var h = BAR + '<div class="bv-wrap"><div class="bv-index"><p class="bv-cap"><b>Beans</b>원두 상세</p>';
+    h += '<h1>오리진하우스 원두 상세</h1>';
+    h += '<p class="lede">원두를 고르면 컵노트·향미 밸런스·산지 이야기·노팝 로스팅과 추출 가이드를 한 화면에서 볼 수 있습니다.</p>';
+    groups.forEach(function(g){
+      h += '<section class="bv-group"><p>' + esc(g[1]) + '</p><ul class="bv-list">';
+      DATA.order.forEach(function(id){
+        var b = DATA.beans[id];
+        if (b.cat !== g[0]) return;
+        h += '<li><a href="bean.html?id=' + encodeURIComponent(id) + '"><span class="no">' + esc(b.no) + '</span><span class="nm">' + esc(b.name) + '</span><span class="pr">' + esc(b.price.online) + '원</span></a></li>';
+      });
+      h += '</ul></section>';
+    });
+    h += '<p class="bv-foot">가격은 원두 200 g 기준이며 매장 판매가와 같습니다. 콜드브루·블렌딩·드립백은 오리진하우스 홈페이지에서 안내합니다.</p>';
+    h += '</div></div>';
+    index.innerHTML = h;
+  }
+  function idFromQuery(){
+    var m = /[?&]id=([A-Za-z0-9_-]+)/.exec(location.search || '');
+    return m ? m[1] : null;
+  }
+  var id = idFromQuery();
+  if (id && DATA.beans[id]){
+    frame.innerHTML = render(DATA.beans[id], {mode: 'page', data: DATA});
+    view.classList.add('is-open');
+    document.title = DATA.beans[id].name + ' | 오리진하우스';
+    if (index) index.hidden = true;
+  } else {
+    buildIndex();
+  }
+})();
+</script>
+</body>
+</html>
