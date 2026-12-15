@@ -431,6 +431,26 @@ main,footer{position:relative;z-index:1}
 .slip .btn-primary:hover,.slip .mini-btn.primary:hover{background:#7E2419;border-color:#7E2419;color:#FCF6EC}
 .slip-error{display:none;margin-top:10px;font-size:.8rem;color:#8A281D;font-weight:600}
 .slip-error.on{display:block}
+/* two send ways: e-mail or text message */
+.send-ways{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.send-way{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 12px 11px;
+  border:1px solid var(--slip-line);border-radius:2px;background:rgba(255,255,255,.4);
+  text-decoration:none;color:var(--slip-ink);cursor:pointer;
+  transition:border-color .18s ease,background .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.send-way:hover{border-color:#9E2F23;background:rgba(158,47,35,.06);box-shadow:0 6px 16px -12px rgba(0,0,0,.8)}
+.send-way:active{transform:translateY(1px)}
+.send-way:focus-visible{outline:2px solid #9E2F23;outline-offset:2px}
+.send-way .sw-ico{
+  display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin-bottom:5px;
+  border-radius:2px;background:#9E2F23;color:#FCF6EC;flex:none;
+}
+.send-way .sw-ico svg{width:15px;height:15px;display:block}
+.send-way .sw-k{font-family:var(--font-label);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--slip-muted);line-height:1.2}
+.send-way .sw-t{font-size:.84rem;font-weight:600;line-height:1.3;letter-spacing:-.01em;word-break:keep-all}
+.send-way .sw-v{font-size:.72rem;color:var(--slip-muted);line-height:1.35;word-break:break-all;margin-top:1px}
+@media (max-width:359px){.send-ways{grid-template-columns:1fr}}
 .draft{margin-top:16px;border-top:1px dashed var(--slip-line);padding-top:16px}
 .draft-cap{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .draft-cap span{font-family:var(--font-label);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--slip-muted)}
@@ -1630,7 +1650,7 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
 
         <div class="slip class-slip">
           <h3>원데이 수업 신청</h3>
-          <p class="slip-sub">클래스와 인원, 희망 일정을 적고 ‘보내기’를 누르면 메일 앱에서 bj7836@naver.com으로 보낼 수 있습니다.</p>
+          <p class="slip-sub">클래스와 인원, 희망 일정을 적은 뒤 아래에서 <b>이메일</b> 또는 <b>문자메시지</b>를 골라 보내 주세요. 메일 bj7836@naver.com · 문자 010-9205-7836</p>
 
           <form id="classForm" novalidate>
             <label class="field" for="clsPick"><span class="k">희망 클래스</span>
@@ -1679,21 +1699,35 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
             <p class="slip-error" id="classError" role="alert">신청자 성함, 연락처, 희망 일정을 입력해 주세요.</p>
             <p class="slip-error" id="classPeopleError" role="alert">원데이 수업은 최소 3인 이상 신청 시 진행됩니다. 인원을 3인 이상으로 입력해 주세요.</p>
 
-            <a class="btn btn-primary" id="classSend" href="mailto:bj7836@naver.com?subject=%5B%EC%98%A4%EB%A6%AC%EC%A7%84%ED%95%98%EC%9A%B0%EC%8A%A4%5D%20%EC%9B%90%EB%8D%B0%EC%9D%B4%20%EC%88%98%EC%97%85%20%EC%8B%A0%EC%B2%AD">원데이 수업 신청 메일 보내기</a>
+            <div class="send-ways">
+              <a class="send-way" id="classSendMail" href="mailto:bj7836@naver.com?subject=%5B%EC%98%A4%EB%A6%AC%EC%A7%84%ED%95%98%EC%9A%B0%EC%8A%A4%5D%20%EC%9B%90%EB%8D%B0%EC%9D%B4%20%EC%88%98%EC%97%85%20%EC%8B%A0%EC%B2%AD">
+                <span class="sw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="1.6"/><path d="m3.6 7.2 8.4 5.8 8.4-5.8"/></svg></span>
+                <span class="sw-k">E-mail</span>
+                <span class="sw-t">이메일로 보내기</span>
+                <span class="sw-v">bj7836@naver.com</span>
+              </a>
+              <a class="send-way" id="classSendSms" href="sms:01092057836">
+                <span class="sw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.6A2.4 2.4 0 0 1 17.6 17H8.2L4 20V6.4A2.4 2.4 0 0 1 6.4 4h11.2A2.4 2.4 0 0 1 20 6.4z"/><path d="M8.4 10.6h.01M12 10.6h.01M15.6 10.6h.01"/></svg></span>
+                <span class="sw-k">SMS</span>
+                <span class="sw-t">문자메시지로 보내기</span>
+                <span class="sw-v">010-9205-7836</span>
+              </a>
+            </div>
           </form>
 
           <div class="draft" id="classDraftBox" hidden>
-            <div class="draft-cap"><span>보낼 메일 내용</span><span id="classCopyState" aria-live="polite"></span></div>
-            <p class="draft-to">받는 사람 <b>bj7836@naver.com</b></p>
+            <div class="draft-cap"><span>보낼 내용</span><span id="classCopyState" aria-live="polite"></span></div>
+            <p class="draft-to">메일 <b>bj7836@naver.com</b> · 문자 <b>010-9205-7836</b></p>
             <label class="field" for="classDraftText" style="margin-top:0"><span class="k">내용 확인 · 수정</span>
               <textarea id="classDraftText" spellcheck="false"></textarea>
             </label>
             <div class="draft-acts">
               <a class="mini-btn primary" id="classMailLink" href="mailto:bj7836@naver.com">메일 앱으로 열기</a>
+              <a class="mini-btn" id="classSmsLink" href="sms:01092057836">문자 앱으로 열기</a>
               <button class="mini-btn" type="button" id="classCopyBtn">복사하기</button>
               <a class="mini-btn" href="prompt:오리진하우스 홈페이지에서 원데이 수업 신청서를 작성했어. 확인해서 일정 안내해 줘.">오리진에게 신청 내용 전달</a>
             </div>
-            <p class="draft-hint">‘보내기’를 누르면 메일 앱이 열리고 받는 사람이 bj7836@naver.com으로 채워집니다. 메일 앱이 열리지 않으면 위 내용을 길게 눌러 복사한 뒤 bj7836@naver.com으로 보내 주세요.</p>
+            <p class="draft-hint">위에서 이메일이나 문자메시지를 고르면 받는 사람(bj7836@naver.com · 010-9205-7836)과 내용이 채워진 채로 해당 앱이 열립니다. 앱이 열리지 않으면 위 내용을 길게 눌러 복사해 보내 주세요.</p>
           </div>
         </div>
       </div>
@@ -1721,7 +1755,7 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
 
         <div class="slip">
           <h3>납품 문의</h3>
-          <p class="slip-sub">아래 내용을 적고 ‘보내기’를 누르면 메일 앱에서 bj7836@naver.com으로 보낼 수 있습니다.</p>
+          <p class="slip-sub">아래 내용을 적은 뒤 <b>이메일</b> 또는 <b>문자메시지</b>로 바로 보내실 수 있습니다. 메일 bj7836@naver.com · 문자 010-9205-7836</p>
 
           <form id="b2bForm" novalidate>
             <label class="field" for="coName"><span class="k">업체명</span>
@@ -1758,21 +1792,35 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
 
             <p class="slip-error" id="formError" role="alert">업체명과 연락처를 입력해 주세요.</p>
 
-            <a class="btn btn-primary" id="b2bSend" href="mailto:bj7836@naver.com?subject=%5B%EC%98%A4%EB%A6%AC%EC%A7%84%ED%95%98%EC%9A%B0%EC%8A%A4%5D%20%ED%99%80%EC%84%B8%EC%9D%BC%20%EB%82%A9%ED%92%88%20%EB%AC%B8%EC%9D%98">납품 문의 메일 보내기</a>
+            <div class="send-ways">
+              <a class="send-way" id="b2bSendMail" href="mailto:bj7836@naver.com?subject=%5B%EC%98%A4%EB%A6%AC%EC%A7%84%ED%95%98%EC%9A%B0%EC%8A%A4%5D%20%ED%99%80%EC%84%B8%EC%9D%BC%20%EB%82%A9%ED%92%88%20%EB%AC%B8%EC%9D%98">
+                <span class="sw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="1.6"/><path d="m3.6 7.2 8.4 5.8 8.4-5.8"/></svg></span>
+                <span class="sw-k">E-mail</span>
+                <span class="sw-t">이메일로 보내기</span>
+                <span class="sw-v">bj7836@naver.com</span>
+              </a>
+              <a class="send-way" id="b2bSendSms" href="sms:01092057836">
+                <span class="sw-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.6A2.4 2.4 0 0 1 17.6 17H8.2L4 20V6.4A2.4 2.4 0 0 1 6.4 4h11.2A2.4 2.4 0 0 1 20 6.4z"/><path d="M8.4 10.6h.01M12 10.6h.01M15.6 10.6h.01"/></svg></span>
+                <span class="sw-k">SMS</span>
+                <span class="sw-t">문자메시지로 보내기</span>
+                <span class="sw-v">010-9205-7836</span>
+              </a>
+            </div>
           </form>
 
           <div class="draft" id="draftBox" hidden>
-            <div class="draft-cap"><span>보낼 메일 내용</span><span id="copyState" aria-live="polite"></span></div>
-            <p class="draft-to">받는 사람 <b>bj7836@naver.com</b></p>
+            <div class="draft-cap"><span>보낼 내용</span><span id="copyState" aria-live="polite"></span></div>
+            <p class="draft-to">메일 <b>bj7836@naver.com</b> · 문자 <b>010-9205-7836</b></p>
             <label class="field" for="draftText" style="margin-top:0"><span class="k">내용 확인 · 수정</span>
               <textarea id="draftText" spellcheck="false"></textarea>
             </label>
             <div class="draft-acts">
               <a class="mini-btn primary" id="b2bMailLink" href="mailto:bj7836@naver.com">메일 앱으로 열기</a>
+              <a class="mini-btn" id="b2bSmsLink" href="sms:01092057836">문자 앱으로 열기</a>
               <button class="mini-btn" type="button" id="copyBtn">복사하기</button>
               <a class="mini-btn" href="prompt:오리진하우스 홈페이지에서 납품 문의 내용을 작성했어. 확인해서 정리해 줘.">오리진에게 문의 내용 전달</a>
             </div>
-            <p class="draft-hint">‘보내기’를 누르면 메일 앱이 열리고 받는 사람이 bj7836@naver.com으로 채워집니다. 메일 앱이 열리지 않으면 위 내용을 길게 눌러 복사한 뒤 bj7836@naver.com으로 보내 주세요.</p>
+            <p class="draft-hint">위에서 이메일이나 문자메시지를 고르면 받는 사람(bj7836@naver.com · 010-9205-7836)과 내용이 채워진 채로 해당 앱이 열립니다. 앱이 열리지 않으면 위 내용을 길게 눌러 복사해 보내 주세요.</p>
           </div>
         </div>
       </div>
@@ -1909,6 +1957,7 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
 
   /* draft builders: wholesale inquiry & one-day class */
   var MAIL_TO = 'bj7836@naver.com';
+  var SMS_TO = '01092057836';
 
   function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
 
@@ -1924,6 +1973,10 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
 
   function mailtoUrl(subject, body){
     return 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+
+  function smsUrl(body){
+    return 'sms:' + SMS_TO + '?body=' + encodeURIComponent(body);
   }
 
   /* one-day class fares: 1 person, minimum 3 people to run */
@@ -1966,8 +2019,14 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
     var err = document.getElementById(opt.err);
     var copyBtn = document.getElementById(opt.copyBtn);
     var copyState = document.getElementById(opt.copyState);
-    var sendBtn = document.getElementById(opt.sendBtn);
+    var sendBtns = (opt.sendBtns || []).map(function(id){ return document.getElementById(id); }).filter(Boolean);
     var mailLink = document.getElementById(opt.mailLink);
+    var smsLink = document.getElementById(opt.smsLink);
+
+    function pointLinks(text){
+      if (mailLink) mailLink.href = mailtoUrl(opt.subject(), text);
+      if (smsLink) smsLink.href = smsUrl(text);
+    }
 
     function save(text){
       var fields = {};
@@ -2012,7 +2071,7 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
       box.hidden = false;
       save(out.value);
       copyState.textContent = '';
-      if (mailLink) mailLink.href = mailtoUrl(opt.subject(), out.value);
+      pointLinks(out.value);
       box.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
       return true;
     }
@@ -2022,22 +2081,24 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
       buildAndShow();
     });
 
-    if (sendBtn){
-      /* a real link tap is what the phone hands to the mail app; the box below stays as the fallback */
-      sendBtn.addEventListener('click', function(ev){
-        if (!buildAndShow()) ev.preventDefault();
+    if (sendBtns.length){
+      /* a real link tap is what the phone hands to the mail or message app; the box below stays as the fallback */
+      sendBtns.forEach(function(btn){
+        btn.addEventListener('click', function(ev){
+          if (!buildAndShow()) ev.preventDefault();
+        });
       });
       form.addEventListener('keydown', function(ev){
         if (ev.key === 'Enter' && ev.target && ev.target.tagName !== 'TEXTAREA'){
           ev.preventDefault();
-          sendBtn.click();
+          sendBtns[0].click();
         }
       });
     }
 
     out.addEventListener('input', function(){
       save(out.value);
-      if (mailLink) mailLink.href = mailtoUrl(opt.subject(), out.value);
+      pointLinks(out.value);
     });
 
     if (copyBtn) copyBtn.addEventListener('click', copyDraft);
@@ -2050,7 +2111,11 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
           var el = document.getElementById(id);
           if (el && typeof saved.fields[id] === 'string' && saved.fields[id]) el.value = saved.fields[id];
         });
-        if (saved.text){ out.value = saved.text; box.hidden = false; }
+        if (saved.text){
+          out.value = saved.text;
+          box.hidden = false;
+          pointLinks(out.value);
+        }
       }
     } catch (e) { /* ignore a broken saved value */ }
   }
@@ -2059,7 +2124,7 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
   draftSetup({
     form: 'b2bForm', box: 'draftBox', out: 'draftText', err: 'formError',
     copyBtn: 'copyBtn', copyState: 'copyState', key: 'originHaus.b2bDraft',
-    sendBtn: 'b2bSend', mailLink: 'b2bMailLink',
+    sendBtns: ['b2bSendMail', 'b2bSendSms'], mailLink: 'b2bMailLink', smsLink: 'b2bSmsLink',
     fields: ['coName', 'coPerson', 'coPhone', 'coBean', 'coVolume'],
     required: ['coName', 'coPhone'],
     subject: function(){
@@ -2082,7 +2147,7 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
   draftSetup({
     form: 'classForm', box: 'classDraftBox', out: 'classDraftText', err: 'classError',
     copyBtn: 'classCopyBtn', copyState: 'classCopyState', key: 'originHaus.classDraft',
-    sendBtn: 'classSend', mailLink: 'classMailLink',
+    sendBtns: ['classSendMail', 'classSendSms'], mailLink: 'classMailLink', smsLink: 'classSmsLink',
     fields: ['clsPick', 'clsDate', 'clsTime', 'clsName', 'clsPeople', 'clsPhone'],
     required: ['clsName', 'clsPhone', 'clsDate'],
     extraCheck: function(){
