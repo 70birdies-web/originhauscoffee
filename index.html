@@ -569,13 +569,97 @@ footer{border-top:1px solid var(--line);background:var(--paper-2);padding:clamp(
 .f-copy{margin-top:26px;padding-top:16px;border-top:1px solid var(--line-2);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;font-size:.72rem;color:var(--muted);letter-spacing:.02em}
 .f-note{font-size:.74rem;color:var(--muted);margin-top:16px;padding:12px 14px;border:1px dashed var(--line);line-height:1.7}
 
-/* ── reveal ── */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+/* ── reveal & motion enhancements ── */
+.scroll-progress{
+  position:fixed;top:0;left:0;height:2.5px;width:0%;z-index:90;
+  background:linear-gradient(90deg,var(--brick),#D47A5E);
+  pointer-events:none;transition:width .08s linear;
+}
+.hero-typed-wrap{
+  margin-top:14px;min-height:1.7em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  font-family:var(--font-display);font-size:clamp(.92rem,2.4vw,1.06rem);
+  color:var(--brick);font-weight:500;letter-spacing:-.01em;
+}
+.hero-typed-tag{
+  font-family:var(--font-label);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+  padding:2px 8px;border:1px solid var(--brick);border-radius:2px;color:var(--brick);
+  background:var(--brick-tint);flex:none;
+}
+.typed-cursor{
+  display:inline-block;width:2px;height:1.05em;background:var(--brick);
+  vertical-align:-.15em;margin-left:2px;animation:blinkCursor .9s steps(1) infinite;
+}
+@keyframes blinkCursor{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+.hero-plate{perspective:900px}
+.plate{
+  transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease;
+  transform-style:preserve-3d;will-change:transform;
+}
+.plate.is-tilting{transition:transform .08s ease-out}
+
+.reveal{
+  opacity:0;transform:translateY(18px) scale(.985);
+  transition:opacity .75s ease,transform .8s cubic-bezier(.22,1.15,.36,1);
+}
 .reveal.in{opacity:1;transform:none}
+
+.bean{
+  transition:transform .42s cubic-bezier(.22,1.28,.36,1),box-shadow .35s ease,border-color .25s ease;
+}
+.bean:hover{transform:translateY(-4px);box-shadow:0 18px 36px -24px rgba(35,27,24,.38);border-color:var(--line-strong)}
+.btn{
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .35s cubic-bezier(.22,1.4,.36,1);
+}
+.btn:hover{transform:translateY(-2px)}
+
+/* ── carousel mode (Swiper-style) ── */
+.beans-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:8px;margin-bottom:4px;
+}
+.view-toggle{
+  display:inline-flex;border:1px solid var(--line-strong);border-radius:2px;overflow:hidden;
+  background:var(--card);flex:none;
+}
+.view-btn{
+  border:0;background:transparent;padding:7px 12px;font-size:.78rem;font-weight:600;
+  color:var(--muted);cursor:pointer;min-height:36px;transition:background .2s,color .2s;
+}
+.view-btn[aria-pressed="true"]{background:var(--brick);color:#FCF6EC}
+
+.bean-grid.is-carousel{
+  display:flex !important;flex-direction:row;flex-wrap:nowrap;
+  overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  gap:14px;padding:12px 4px 18px;margin:0 -4px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.bean-grid.is-carousel::-webkit-scrollbar{display:none}
+.bean-grid.is-carousel .bean{
+  flex:0 0 min(82vw,330px);scroll-snap-align:center;
+  transition:transform .4s cubic-bezier(.22,1.15,.36,1),opacity .35s ease,box-shadow .35s ease,border-color .25s ease;
+}
+.bean-grid.is-carousel .bean.is-dim{opacity:.72;transform:scale(.96)}
+.bean-grid.is-carousel .bean.is-center{opacity:1;transform:scale(1);box-shadow:var(--shadow);border-color:var(--brick)}
+.carousel-controls{
+  display:none;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;
+}
+.carousel-controls.show{display:flex}
+.car-nav{display:flex;gap:8px}
+.car-btn{
+  width:40px;height:40px;border-radius:2px;border:1px solid var(--line-strong);
+  background:var(--card);color:var(--ink);cursor:pointer;font-size:1rem;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:border-color .2s,transform .25s cubic-bezier(.22,1.4,.36,1);
+}
+.car-btn:hover{border-color:var(--brick);color:var(--brick);transform:translateY(-1px)}
+.car-status{font-size:.8rem;color:var(--muted);font-family:var(--font-label);letter-spacing:.12em}
+
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
-  .bean{transition:none}
+  .bean,.btn,.plate{transition:none}
+  .typed-cursor{animation:none}
 }
 
 /* ── wide ── */
@@ -970,6 +1054,7 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
 </style>
 </head>
 <body>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="nav-in">
@@ -995,6 +1080,10 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
       <div class="hero-copy">
         <p class="eyebrow"><span class="num">SEOUL</span> GWANAK · ROASTING FACTORY</p>
         <h1>30년의 산지 경험과 로스팅 철학이 담긴 스페셜티 커피, <em>오리진하우스</em></h1>
+        <div class="hero-typed-wrap" aria-live="polite">
+          <span class="hero-typed-tag">No-Pop</span>
+          <span id="hero-typed">팝이 터지기 전에 멈추는 노팝 로스팅</span><span class="typed-cursor" aria-hidden="true"></span>
+        </div>
         <p class="hero-sub">산지에서 고른 생두를 관악의 로스팅팩토리에서 직접 볶습니다. 싱글 오리진부터 디카페인, 매장용 블렌딩, 콜드브루까지 — 오리진하우스의 라인업입니다.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#beans">원두 라인업 보기</a>
@@ -1284,11 +1373,17 @@ html.bv-lock,html.bv-lock body{overflow:hidden}
         <button class="tab" role="tab" id="tab-cold" aria-selected="false" aria-controls="bean-grid" data-filter="cold" tabindex="-1">콜드브루·드립백</button>
       </div>
 
-      <p class="beans-note">
-        <span><b>매장 판매</b> 오리진하우스 카페 원두 200 g</span>
-        <span><b>온라인 판매</b> 네이버 스마트스토어 오픈 준비 중</span>
-        <span><b>대용량(500g·1kg)</b> 사업자 납품 전용</span>
-      </p>
+      <div class="beans-toolbar">
+        <p class="beans-note" style="margin:0">
+          <span><b>매장 판매</b> 오리진하우스 카페 원두 200 g</span>
+          <span><b>온라인 판매</b> 네이버 스마트스토어 오픈 준비 중</span>
+          <span><b>대용량(500g·1kg)</b> 사업자 납품 전용</span>
+        </p>
+        <div class="view-toggle" role="group" aria-label="원두 보기 방식">
+          <button type="button" class="view-btn" id="view-carousel" aria-pressed="false">카드 슬라이드</button>
+          <button type="button" class="view-btn" id="view-grid" aria-pressed="true">전체 그리드</button>
+        </div>
+      </div>
 
       <div class="bean-grid" id="bean-grid" role="tabpanel" aria-labelledby="tab-all">
 
@@ -2585,6 +2680,169 @@ window.ORIGIN_HAUS_RENDER = (function(){
 
   sync();
   window.ORIGIN_HAUS_OPEN_BEAN = open;
+})();
+</script>
+
+<script>
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. 상단 스크롤 진행 바 */
+  var prog = document.getElementById('scroll-progress');
+  function updateProgress(){
+    if (!prog) return;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    prog.style.width = pct.toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  /* 2. Lenis 스타일 데스크톱 스무스 휠 스크롤 */
+  if (!reduced && window.matchMedia('(pointer: fine)').matches){
+    var targetY = window.scrollY;
+    var currentY = window.scrollY;
+    var rafId = null;
+    function tick(){
+      currentY += (targetY - currentY) * 0.12;
+      window.scrollTo(0, currentY);
+      if (Math.abs(targetY - currentY) > 0.6){
+        rafId = requestAnimationFrame(tick);
+      } else {
+        window.scrollTo(0, targetY);
+        rafId = null;
+      }
+    }
+    window.addEventListener('wheel', function(e){
+      if (e.ctrlKey || document.body.style.overflow === 'hidden') return;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (!rafId) currentY = targetY = window.scrollY;
+      targetY = Math.min(max, Math.max(0, targetY + e.deltaY));
+      e.preventDefault();
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }, { passive: false });
+    window.addEventListener('scroll', function(){ if (!rafId) currentY = targetY = window.scrollY; }, { passive: true });
+  }
+
+  /* 3. Typed.js 스타일 히어로 타이핑 */
+  var typedEl = document.getElementById('hero-typed');
+  if (typedEl && !reduced){
+    var phrases = [
+      '팝이 터지기 전에 멈추는 노팝 로스팅',
+      '30년 산지 경험 · 관악 로스팅팩토리',
+      '블루리본서베이 2026.12 샤로수길의 보석',
+      '싱글 오리진 7종 · 위클리 필터 7종'
+    ];
+    var pi = 0, ci = phrases[0].length, deleting = true;
+    function stepType(){
+      var full = phrases[pi];
+      if (deleting){
+        ci--;
+        typedEl.textContent = full.slice(0, ci);
+        if (ci <= 0){
+          deleting = false;
+          pi = (pi + 1) % phrases.length;
+          setTimeout(stepType, 320);
+        } else {
+          setTimeout(stepType, 26);
+        }
+      } else {
+        ci++;
+        typedEl.textContent = full.slice(0, ci);
+        if (ci >= full.length){
+          deleting = true;
+          setTimeout(stepType, 2100);
+        } else {
+          setTimeout(stepType, 48);
+        }
+      }
+    }
+    setTimeout(stepType, 1800);
+  }
+
+  /* 4. Hero Plate 3D Tilt (Motion / 3D 느낌) */
+  var plate = document.querySelector('.hero-plate .plate');
+  if (plate && !reduced){
+    var wrap = plate.parentElement;
+    wrap.addEventListener('pointermove', function(e){
+      if (e.pointerType !== 'mouse') return;
+      var r = plate.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+      var dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+      plate.classList.add('is-tilting');
+      plate.style.transform = 'rotateY(' + (dx * 6).toFixed(2) + 'deg) rotateX(' + (-dy * 6).toFixed(2) + 'deg) translateZ(6px)';
+    });
+    wrap.addEventListener('pointerleave', function(){
+      plate.classList.remove('is-tilting');
+      plate.style.transform = '';
+    });
+  }
+
+  /* 5. 원두 라인업 Swiper-style 카드 슬라이드 전환 */
+  var grid = document.getElementById('bean-grid');
+  var btnCar = document.getElementById('view-carousel');
+  var btnGrid = document.getElementById('view-grid');
+  if (grid && btnCar && btnGrid){
+    var ctrl = document.createElement('div');
+    ctrl.className = 'carousel-controls';
+    ctrl.innerHTML = '<span class="car-status" id="car-status">좌우로 스와이프해 보세요</span><div class="car-nav"><button type="button" class="car-btn" id="car-prev" aria-label="이전 원두">←</button><button type="button" class="car-btn" id="car-next" aria-label="다음 원두">→</button></div>';
+    grid.parentNode.insertBefore(ctrl, grid.nextSibling);
+
+    function visibleCards(){
+      return Array.prototype.slice.call(grid.querySelectorAll('.bean')).filter(function(c){ return !c.hidden; });
+    }
+    function syncCarouselFocus(){
+      if (!grid.classList.contains('is-carousel')) return;
+      var list = visibleCards();
+      if (!list.length) return;
+      var gRect = grid.getBoundingClientRect();
+      var center = gRect.left + gRect.width / 2;
+      var best = list[0], bestDist = Infinity, bestIdx = 0;
+      list.forEach(function(c, i){
+        var r = c.getBoundingClientRect();
+        var d = Math.abs((r.left + r.width / 2) - center);
+        if (d < bestDist){ bestDist = d; best = c; bestIdx = i; }
+      });
+      list.forEach(function(c){
+        c.classList.toggle('is-center', c === best);
+        c.classList.toggle('is-dim', c !== best);
+      });
+      var st = document.getElementById('car-status');
+      if (st) st.textContent = (bestIdx + 1) + ' / ' + list.length + ' · 스와이프';
+    }
+    function setMode(carousel){
+      grid.classList.toggle('is-carousel', carousel);
+      ctrl.classList.toggle('show', carousel);
+      btnCar.setAttribute('aria-pressed', carousel ? 'true' : 'false');
+      btnGrid.setAttribute('aria-pressed', carousel ? 'false' : 'true');
+      Array.prototype.forEach.call(grid.querySelectorAll('.bean'), function(c){
+        if (!carousel){ c.classList.remove('is-center', 'is-dim'); }
+      });
+      if (carousel){
+        grid.scrollLeft = 0;
+        setTimeout(syncCarouselFocus, 30);
+      }
+    }
+    btnCar.addEventListener('click', function(){ setMode(true); });
+    btnGrid.addEventListener('click', function(){ setMode(false); });
+    grid.addEventListener('scroll', syncCarouselFocus, { passive: true });
+    document.getElementById('car-prev').addEventListener('click', function(){
+      grid.scrollBy({ left: -300, behavior: 'smooth' });
+    });
+    document.getElementById('car-next').addEventListener('click', function(){
+      grid.scrollBy({ left: 300, behavior: 'smooth' });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
+      t.addEventListener('click', function(){
+        if (grid.classList.contains('is-carousel')){
+          grid.scrollLeft = 0;
+          setTimeout(syncCarouselFocus, 30);
+        }
+      });
+    });
+    if (window.innerWidth < 768) setMode(true);
+  }
 })();
 </script>
 </body>
